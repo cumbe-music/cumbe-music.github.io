@@ -55,10 +55,10 @@ p {{ font-weight:300; font-size:10.5pt; line-height:1.65; color:rgba(255,255,255
 
 /* Integrantes */
 .grid {{ display:grid; grid-template-columns:repeat(3,1fr); gap:5mm; margin:8mm 0 3mm; }}
-.m {{ background:rgba(255,255,255,.04); border:1px solid rgba(195,248,140,.14); border-radius:4mm; padding:6mm 3mm 5mm; text-align:center; }}
+.m {{ background:rgba(255,255,255,.04); border:1px solid rgba(195,248,140,.14); border-left:1mm solid var(--naranja); border-radius:3mm; padding:5mm 5mm; }}
 .m .ph {{ width:30mm; height:30mm; border-radius:50%; margin:0 auto 4mm; background-size:cover; border:.6mm solid rgba(195,248,140,.35); }}
 .m .role {{ font-size:7pt; letter-spacing:.14em; text-transform:uppercase; color:var(--naranja); font-weight:600; }}
-.m .name {{ font-family:'MA'; font-weight:700; color:var(--verde); font-size:11pt; margin-top:1.5mm; }}
+.m .name {{ font-family:'MA'; font-weight:700; color:var(--verde); font-size:12pt; margin-top:1.5mm; }}
 .note {{ font-size:8.5pt; color:rgba(255,255,255,.5); font-style:italic; }}
 .played {{ margin-top:10mm; }}
 .played h2 {{ font-size:18pt; margin-bottom:6mm; }}
@@ -107,7 +107,7 @@ def page_html(c):
       <div class="cols"><div class="long">{''.join(f"<p>{e(x)}</p>" for x in c["long"])}</div>
       <dl class="facts"><h3>{e(c["h_facts"])}</h3>{facts}</dl></div>
       <div class="instr"><h3>{e(c["h_instr"])}</h3><div class="row">{instr}</div></div>{foot(2)}</section>'''
-    ms = ''.join(f'<div class="m"><div class="ph" style="background-image:url(\'file://{R}/images/members/{f}.jpeg\');background-position:{pos}"></div><div class="role">{e(c["roles"][i])}</div><div class="name">{e(n)}</div></div>' for i,(n,f,pos) in enumerate(members))
+    ms = ''.join(f'<div class="m"><div class="role">{e(c["roles"][i])}</div><div class="name">{e(n)}</div></div>' for i,(n,f,pos) in enumerate(members))
     evs = ''.join(f'<div class="ev"><div class="d">{e(d)}</div><div><div class="v">{e(v)}</div><div class="w">{e(w)}</div></div></div>' for v,w,d in c['past'])
     lineup = f'''<section class="page"><div class="eyebrow">CUMBÉ</div><h2>{e(c["h_lineup"])}</h2>
       <div class="grid">{ms}</div><div class="note">{e(c["lineup_note"])}</div>
