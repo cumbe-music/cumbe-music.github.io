@@ -90,7 +90,7 @@ def plot_svg(c):
     s = '<svg viewBox="0 0 230 150" width="100%" xmlns="http://www.w3.org/2000/svg">'
     s += '<rect x="1" y="1" width="228" height="122" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.18)" stroke-dasharray="3 3"/>'
     s += box(6,20,68,p['alegre'],3)+box(81,20,68,p['tambora'],'5·7')+box(156,20,68,p['llamador'],4)
-    s += box(6,75,68,p['hembra'],1)+box(81,75,68,p['voz'],6)+box(156,75,68,p['macho'],2)
+    s += box(6,75,68,p['voz'],6)+box(81,75,68,p['hembra'],1)+box(156,75,68,p['macho'],2)
     s += f'<text x="115" y="142" text-anchor="middle" font-family="In" font-weight="600" font-size="7" letter-spacing="2" fill="rgba(255,255,255,0.45)">▼ {e(c["front"].upper())} ▼</text></svg>'
     return s
 
