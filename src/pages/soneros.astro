@@ -13,9 +13,6 @@ const stats = {
   cumbias:      conCat('cumbia'),
   merengues:    conCat('merengue'),
   bullerengues: conCat('bullerengue'),
-  ensayado:     canciones.filter(c => c.seccion === 'ensayado').length,
-  podriamos:    canciones.filter(c => c.seccion === 'podriamos').length,
-  aprender:     canciones.filter(c => c.seccion === 'aprender').length,
 };
 ---
 <!DOCTYPE html>
@@ -374,17 +371,6 @@ const stats = {
       transform: translateX(3px);
     }
 
-    /* Por aprender */
-    #section-aprender .song-card {
-      background: rgba(217,101,24,0.06);
-      border-color: rgba(217,101,24,0.18);
-    }
-
-    #section-aprender .song-card:hover {
-      border-color: rgba(217,101,24,0.4);
-      background: rgba(217,101,24,0.1);
-    }
-
     /* Footer */
     .page-footer {
       text-align: center;
@@ -451,28 +437,12 @@ const stats = {
     </div>
 
     <main>
-      <section id="section-ensayado" class="repertoire-section">
+      <section id="section-canciones" class="repertoire-section">
         <h2 class="section-heading">
-          Repertorio Ensayado
-          <span class="count-badge" id="count-ensayado">{stats.ensayado}</span>
+          Canciones
+          <span class="count-badge" id="count-canciones">{stats.total}</span>
         </h2>
-        <div class="songs-grid" id="grid-ensayado"></div>
-      </section>
-
-      <section id="section-podriamos" class="repertoire-section">
-        <h2 class="section-heading">
-          Podríamos Tocar
-          <span class="count-badge" id="count-podriamos">{stats.podriamos}</span>
-        </h2>
-        <div class="songs-grid" id="grid-podriamos"></div>
-      </section>
-
-      <section id="section-aprender" class="repertoire-section">
-        <h2 class="section-heading">
-          Por Aprender
-          <span class="count-badge" id="count-aprender">{stats.aprender}</span>
-        </h2>
-        <div class="songs-grid" id="grid-aprender"></div>
+        <div class="songs-grid" id="grid-canciones"></div>
       </section>
     </main>
 
@@ -567,17 +537,10 @@ const stats = {
     // RENDERIZADO
     // ————————————————————————————————————————
     function renderTodo() {
-      renderSeccion('ensayado');
-      renderSeccion('podriamos');
-      renderSeccion('aprender');
-      iniciarFiltros();
-    }
-
-    function renderSeccion(seccion) {
-      const grid = document.getElementById('grid-' + seccion);
-      const lista = cancionesData.filter(c => c.seccion === seccion);
+      const grid = document.getElementById('grid-canciones');
       grid.innerHTML = '';
-      lista.forEach(cancion => grid.appendChild(crearCard(cancion)));
+      cancionesData.forEach(cancion => grid.appendChild(crearCard(cancion)));
+      iniciarFiltros();
     }
 
     function crearCard(cancion) {
@@ -667,12 +630,8 @@ const stats = {
         card.style.display = (pasaFiltro && pasaBusqueda) ? '' : 'none';
       });
 
-      ['ensayado', 'podriamos', 'aprender'].forEach(sec => {
-        const section = document.getElementById('section-' + sec);
-        const visibles = section.querySelectorAll('.song-card:not([style*="none"])').length;
-        section.style.display = visibles === 0 ? 'none' : '';
-        document.getElementById('count-' + sec).textContent = visibles;
-      });
+      const visibles = document.querySelectorAll('#grid-canciones .song-card:not([style*="none"])').length;
+      document.getElementById('count-canciones').textContent = visibles;
     }
   </script>
 
