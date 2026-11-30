@@ -17,6 +17,8 @@ const t = useTranslations(lang);
     <nav class="footer-links">
       <a href="mailto:cumbe.berlin@proton.me">Email</a>
       <a href="https://instagram.com/cumbe_music" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="/impressum">Impressum</a>
+      <a href="/datenschutz">Datenschutz</a>
     </nav>
   </div>
 </footer>
@@ -48,7 +50,7 @@ const t = useTranslations(lang);
     color: var(--verde);
   }
 
-  .footer-links { display: flex; gap: 1.25rem; }
+  .footer-links { display: flex; gap: 1.25rem; flex-wrap: wrap; justify-content: center; }
 
   .footer-links a {
     color: rgba(255, 255, 255, 0.6);

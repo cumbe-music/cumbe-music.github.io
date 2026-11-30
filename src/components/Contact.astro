@@ -32,6 +32,9 @@ const venues = [
           @cumbe_music
         </a>
       </div>
+      <a href={`/presskit/CUMBE-presskit-${lang}.pdf`} class="presskit-link" download>
+        <span aria-hidden="true">↓</span> {t('contact.presskit')}
+      </a>
 
       <div class="played-at">
         <span class="played-label">{t('contact.playedAt')}</span>
@@ -91,6 +94,24 @@ const venues = [
 
   .contact-primary:hover {
     background: #a8e070;
+  }
+
+  .presskit-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.75rem;
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    font-size: 0.95rem;
+    border-bottom: 1px solid rgba(195, 248, 140, 0.35);
+    padding-bottom: 0.2rem;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .presskit-link:hover {
+    color: var(--verde);
+    border-color: var(--verde);
   }
 
   .played-at {

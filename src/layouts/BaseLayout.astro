@@ -12,7 +12,8 @@ const description = t('meta.description');
 
 const SITE = 'https://cumbe-music.github.io';
 const paths = { en: '/', es: '/es/', de: '/de/' };
-const canonical = SITE + paths[lang];
+const isHome = Object.values(paths).includes(Astro.url.pathname);
+const canonical = isHome ? SITE + paths[lang] : SITE + Astro.url.pathname;
 const ogImage = SITE + '/images/og-cumbe.jpg';
 const ogLocale = { es: 'es_CO', en: 'en_US', de: 'de_DE' }[lang];
 
@@ -39,10 +40,12 @@ const jsonLd = {
   <meta name="description" content={description}>
   <meta name="theme-color" content="#001a28">
   <link rel="canonical" href={canonical}>
-  <link rel="alternate" hreflang="en" href={SITE + '/'}>
-  <link rel="alternate" hreflang="es" href={SITE + '/es/'}>
-  <link rel="alternate" hreflang="de" href={SITE + '/de/'}>
-  <link rel="alternate" hreflang="x-default" href={SITE + '/'}>
+  {isHome && <>
+    <link rel="alternate" hreflang="en" href={SITE + '/'}>
+    <link rel="alternate" hreflang="es" href={SITE + '/es/'}>
+    <link rel="alternate" hreflang="de" href={SITE + '/de/'}>
+    <link rel="alternate" hreflang="x-default" href={SITE + '/'}>
+  </>}
 
   <!-- Vista previa al compartir (WhatsApp, Instagram, etc.) -->
   <meta property="og:type" content="website">

@@ -1,0 +1,56 @@
+---
+// Diseño simple para Impressum y Datenschutz
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Footer from './Footer.astro';
+
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+<BaseLayout title={`${title} · CUMBÉ`}>
+  <main class="legal">
+    <a href="/de/" class="legal-back">← CUMBÉ</a>
+    <h1>{title}</h1>
+    <slot />
+  </main>
+  <Footer lang="de" />
+</BaseLayout>
+
+<style is:global>
+  .legal {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem 6rem;
+    min-height: 80vh;
+  }
+  .legal-back {
+    color: rgba(255, 255, 255, 0.5);
+    text-decoration: none;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    transition: color 0.2s;
+  }
+  .legal-back:hover { color: var(--verde); }
+  .legal h1 {
+    font-family: 'Montserrat Alternates', sans-serif;
+    color: var(--verde);
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    margin: 2.5rem 0 2rem;
+  }
+  .legal h2 {
+    font-family: 'Montserrat Alternates', sans-serif;
+    color: var(--verde);
+    font-size: 1.2rem;
+    margin: 2.5rem 0 0.75rem;
+  }
+  .legal p, .legal li {
+    font-weight: 300;
+    line-height: 1.75;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 0.9rem;
+  }
+  .legal ul { padding-left: 1.25rem; }
+  .legal a { color: var(--verde); }
+  .legal address { font-style: normal; }
+</style>
