@@ -28,3 +28,4 @@ pnpm-debug.log*
 # Astro
 .astro/
 tools/presskit/out/
+__pycache__/
