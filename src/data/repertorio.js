@@ -18,6 +18,7 @@ export const RITMO_COLORES = {
   'merengue':      '#FFD166',
   'vallenato':     '#C77DFF',
   'bullerengue':   '#F4A3C8',
+  'decima':        '#E8C39E',
   'otros':         'rgba(255,255,255,0.45)',
 };
 
@@ -31,6 +32,7 @@ export function categorizarRitmo(ritmo) {
   if (r.includes('merengue')) cats.push('merengue');
   if (r.includes('vallenato')) cats.push('vallenato');
   if (r.includes('bullerengue') || r.includes('chalupa') || r.includes('fandango')) cats.push('bullerengue');
+  if (r.includes('décima') || r.includes('decima')) cats.push('decima');
   if (r.includes('paseo') || r.includes('samba') ||
       r.includes('jaláo') || r.includes('jalao') || r.includes('danza') || r.includes('6/8')) {
     cats.push('otros');
@@ -1418,6 +1420,19 @@ Orquídea del monte,
 (Linda y chiquitica)
 La pasionaria de amor pa' mi,
 Dulce mañanita.`,
+  },
+
+  // ——— DÉCIMAS ———
+
+  {
+    titulo: "No me llores muerto",
+    aliases: [],
+    ritmo: "Décima",
+    autor: "Felipe Triana",
+    seccion: "ensayado",
+    // Pega la décima completa entre las dos comillas invertidas.
+    // Marca las estrofas con [Décima] y [Coro] como en las demás canciones.
+    letra: ``,
   },
 
 ];

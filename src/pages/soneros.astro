@@ -13,6 +13,7 @@ const stats = {
   cumbias:      conCat('cumbia'),
   merengues:    conCat('merengue'),
   bullerengues: conCat('bullerengue'),
+  decimas:      conCat('decima'),
 };
 ---
 <!DOCTYPE html>
@@ -507,6 +508,7 @@ const stats = {
         <button class="filter-btn" data-filter="puya" style="--c:#FF7B7B"><span class="dot" style="background:#FF7B7B"></span>Puya<span class="n">{stats.puyas}</span></button>
         <button class="filter-btn" data-filter="merengue" style="--c:#FFD166"><span class="dot" style="background:#FFD166"></span>Merengue<span class="n">{stats.merengues}</span></button>
         <button class="filter-btn" data-filter="bullerengue" style="--c:#F4A3C8"><span class="dot" style="background:#F4A3C8"></span>Bullerengue<span class="n">{stats.bullerengues}</span></button>
+        <button class="filter-btn" data-filter="decima" style="--c:#E8C39E"><span class="dot" style="background:#E8C39E"></span>Décima<span class="n">{stats.decimas}</span></button>
       </div>
     </div>
 
@@ -547,6 +549,7 @@ const stats = {
       'merengue':      '#FFD166',
       'vallenato':     '#C77DFF',
       'bullerengue':   '#F4A3C8',
+      'decima':        '#E8C39E',
       'otros':         'rgba(255,255,255,0.45)',
     };
 
@@ -572,6 +575,7 @@ const stats = {
       if (r.includes('merengue')) cats.push('merengue');
       if (r.includes('vallenato')) cats.push('vallenato');
       if (r.includes('bullerengue') || r.includes('chalupa') || r.includes('fandango')) cats.push('bullerengue');
+      if (r.includes('décima') || r.includes('decima')) cats.push('decima');
       if (r.includes('paseo') || r.includes('samba') ||
           r.includes('jaláo') || r.includes('jalao') || r.includes('danza') || r.includes('6/8')) {
         cats.push('otros');
