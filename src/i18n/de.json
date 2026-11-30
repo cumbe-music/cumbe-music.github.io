@@ -20,7 +20,34 @@
     "p2": "Gaita macho, gaita hembra, Trommeln und Maracas im traditionellen ländlichen Format, offen für neue musikalische Dialoge.",
     "addPhoto": "Bandfoto",
     "eyebrow": "Die Band",
-    "photoAlt": "Die sechs Mitglieder von CUMBÉ mit ihren Gaitas"
+    "photoAlt": "Die sechs Mitglieder von CUMBÉ mit ihren Gaitas",
+    "instrTitle": "Die Instrumente",
+    "instr": [
+      {
+        "name": "Gaita hembra",
+        "role": "Trägt die Melodie"
+      },
+      {
+        "name": "Gaita macho + Maraca",
+        "role": "Antwortet und hält den Puls"
+      },
+      {
+        "name": "Tambor alegre",
+        "role": "Improvisiert und treibt an"
+      },
+      {
+        "name": "Llamador",
+        "role": "Hält das Tempo"
+      },
+      {
+        "name": "Tambora",
+        "role": "Legt das tiefe Fundament"
+      },
+      {
+        "name": "Stimmen",
+        "role": "Ruf und Antwort"
+      }
+    ]
   },
   "members": {
     "title": "Mitglieder",
@@ -99,7 +126,8 @@
     "presskit": "Pressemappe herunterladen (PDF)"
   },
   "footer": {
-    "text": "Traditionelle kolumbianische Musik in Berlin"
+    "text": "Traditionelle kolumbianische Musik in Berlin",
+    "presskit": "Pressemappe"
   },
   "meta": {
     "description": "CUMBÉ ist ein Berliner Ensemble für kolumbianische Gaitas und Trommeln aus den Montes de María. Traditionelle kolumbianische Livemusik für Festivals, Konzerte und Events."

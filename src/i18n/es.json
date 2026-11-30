@@ -20,7 +20,34 @@
     "p2": "Gaita macho, gaita hembra, tambores y maracas en su formato tradicional campesino, con apertura a nuevos diálogos musicales.",
     "addPhoto": "Foto del grupo",
     "eyebrow": "La banda",
-    "photoAlt": "Los seis integrantes de CUMBÉ con sus gaitas"
+    "photoAlt": "Los seis integrantes de CUMBÉ con sus gaitas",
+    "instrTitle": "Los instrumentos",
+    "instr": [
+      {
+        "name": "Gaita hembra",
+        "role": "Lleva la melodía"
+      },
+      {
+        "name": "Gaita macho + maraca",
+        "role": "Responde y marca el pulso"
+      },
+      {
+        "name": "Tambor alegre",
+        "role": "Repica e improvisa"
+      },
+      {
+        "name": "Llamador",
+        "role": "Sostiene el tiempo"
+      },
+      {
+        "name": "Tambora",
+        "role": "Da la base grave"
+      },
+      {
+        "name": "Voces",
+        "role": "Cantan y responden"
+      }
+    ]
   },
   "members": {
     "title": "Integrantes",
@@ -99,7 +126,8 @@
     "presskit": "Descargar press kit (PDF)"
   },
   "footer": {
-    "text": "Música tradicional colombiana en Berlín"
+    "text": "Música tradicional colombiana en Berlín",
+    "presskit": "Press kit"
   },
   "meta": {
     "description": "CUMBÉ es un grupo de gaitas y tambores de los Montes de María en Berlín. Música tradicional colombiana en vivo para festivales, conciertos y eventos."
