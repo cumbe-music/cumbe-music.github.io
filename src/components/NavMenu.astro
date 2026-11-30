@@ -23,6 +23,7 @@ const navItems = [
   <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
     <span class="hamburger"></span>
   </button>
+  <a href="#hero" class="nav-brand" aria-label="CUMBÉ">CUMBÉ</a>
   <div class="nav-links" id="nav-links">
     {navItems.map(item => (
       <a href={`#${item.id}`} class="nav-link" data-section={item.id}>
@@ -97,6 +98,25 @@ const navItems = [
     border-radius: 50px;
     backdrop-filter: blur(10px);
     border: 1px solid rgba(195, 248, 140, 0.2);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .nav-brand {
+    font-family: 'Montserrat Alternates', sans-serif;
+    font-weight: 900;
+    font-size: 0.95rem;
+    letter-spacing: 0.15em;
+    color: var(--verde);
+    text-decoration: none;
+    padding: 0.5rem 0.9rem 0.5rem 1rem;
+    margin-right: 0.25rem;
+    border-right: 1px solid rgba(195, 248, 140, 0.2);
+    display: flex;
+    align-items: center;
   }
 
   .nav-link {
@@ -184,6 +204,10 @@ const navItems = [
 
     .menu-toggle {
       display: block;
+    }
+
+    .nav-brand {
+      display: none;
     }
 
     .nav-links {

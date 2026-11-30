@@ -10,12 +10,12 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 
 const members = [
-  { name: 'Peter Schwarz', key: 'member1', image: '/images/members/peter.jpeg', imagePos: 'center 25%' },
-  { name: 'Silvia Sánchez', key: 'member2', image: '/images/members/silvia.jpeg', imagePos: 'center top' },
-  { name: 'Felipe Duarte', key: 'member3', image: '/images/members/felipe_duarte.jpeg', imagePos: 'center top' },
-  { name: 'Mauricio Prieto', key: 'member4', image: '/images/members/mauricio.jpeg', imagePos: 'center top' },
-  { name: 'Federico Hernández', key: 'member5', image: '/images/members/federico.jpeg', imagePos: 'center top' },
-  { name: 'Felipe Triana', key: 'member6', image: '/images/members/felipe_triana.jpeg', imagePos: 'center 15%' },
+  { name: 'Peter Schwarz', key: 'member1', image: '/images/members/peter.webp', imagePos: 'center 25%' },
+  { name: 'Silvia Sánchez', key: 'member2', image: '/images/members/silvia.webp', imagePos: 'center top' },
+  { name: 'Felipe Duarte', key: 'member3', image: '/images/members/felipe_duarte.webp', imagePos: 'center top' },
+  { name: 'Mauricio Prieto', key: 'member4', image: '/images/members/mauricio.webp', imagePos: 'center top' },
+  { name: 'Federico Hernández', key: 'member5', image: '/images/members/federico.webp', imagePos: 'center top' },
+  { name: 'Felipe Triana', key: 'member6', image: '/images/members/felipe_triana.webp', imagePos: 'center 15%' },
 ];
 ---
 
@@ -28,7 +28,7 @@ const members = [
         <div class="member-card">
           {member.image && (
             <div class="member-image-wrapper">
-              <img class="member-image" src={member.image} alt={member.name} style={`object-position: ${member.imagePos}`} />
+              <img class="member-image" src={member.image} alt={`${member.name} – ${t(`members.${member.key}.instrument`)}`} loading="lazy" decoding="async" width="420" height="560" style={`object-position: ${member.imagePos}`} />
             </div>
           )}
           <div class="member-instrument">{t(`members.${member.key}.instrument`)}</div>

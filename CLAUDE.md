@@ -38,6 +38,7 @@ When you have a new event to add:
    - Use descriptive filename (e.g., `un-llamado-al-corazon.png`)
    - Recommended format: PNG or JPG
    - Optimal size: 1200x800px or similar aspect ratio
+   - Also save a WebP version (max ~900px tall, quality ~82) next to it and reference the `.webp` in the components; the original PNGs are several MB
 
 2. **Update translation files** (`src/i18n/en.json`, `src/i18n/es.json`, `src/i18n/de.json`)
 
@@ -90,6 +91,10 @@ When you have a new event to add:
 After March 22, 2026:
 - Set `hasUpcomingEvents = false` to show "Coming Soon"
 - OR add the next scheduled event
+
+## Fonts
+
+Fonts are self-hosted in `public/fonts/` (loaded via `/fonts/fonts.css`). Do not link Google Fonts directly: loading them from Google's servers without consent is a GDPR issue in Germany.
 
 ## Translation Files Structure
 

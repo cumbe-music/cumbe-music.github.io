@@ -26,8 +26,12 @@ const t = useTranslations(lang);
       </div>
       <div class="about-image">
         <img
-          src="/images/band/band.jpeg"
-          alt="CUMBÉ band"
+          src="/images/band/band.webp"
+          alt={t('about.photoAlt')}
+          loading="lazy"
+          decoding="async"
+          width="1200"
+          height="1600"
           class="band-photo"
         />
       </div>

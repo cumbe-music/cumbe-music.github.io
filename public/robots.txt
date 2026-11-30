@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /soneros
+
+Sitemap: https://cumbe-music.github.io/sitemap.xml

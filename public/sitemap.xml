@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://cumbe-music.github.io/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cumbe-music.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cumbe-music.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cumbe-music.github.io/de/"/>
+  </url>
+  <url>
+    <loc>https://cumbe-music.github.io/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cumbe-music.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cumbe-music.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cumbe-music.github.io/de/"/>
+  </url>
+  <url>
+    <loc>https://cumbe-music.github.io/de/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cumbe-music.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cumbe-music.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cumbe-music.github.io/de/"/>
+  </url>
+</urlset>
