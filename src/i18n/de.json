@@ -9,13 +9,17 @@
   },
   "hero": {
     "tagline": "Kolumbianische Gaitas- und Trommelmusik in Berlin",
-    "location": "Berlin, Deutschland"
+    "location": "Berlin, Deutschland",
+    "eyebrow": "Gaitas · Trommeln · Montes de María",
+    "ctaBook": "CUMBÉ buchen",
+    "ctaAbout": "Lerne uns kennen"
   },
   "about": {
     "title": "Über uns",
     "p1": "Ein Treffpunkt zur Bewahrung und Verbreitung des uralten Klangs der langen Gaitas aus Montes de María.",
     "p2": "Gaita macho, gaita hembra, Trommeln und Maracas im traditionellen ländlichen Format, offen für neue musikalische Dialoge.",
-    "addPhoto": "Bandfoto"
+    "addPhoto": "Bandfoto",
+    "eyebrow": "Die Band"
   },
   "members": {
     "title": "Mitglieder",
@@ -36,7 +40,8 @@
     },
     "member6": {
       "instrument": "Gaita Hembra"
-    }
+    },
+    "eyebrow": "Wer wir sind"
   },
   "nextGigs": {
     "title": "Nächste Auftritte",
@@ -47,7 +52,9 @@
       "description": "Nehmen Sie an dieser KOSTENLOSEN Feier teil mit traditioneller kolumbianischer Live-Musik, öko-somatischer Praxis, Wassergesang (cantoalagua) und energetischer Reinigung am Spreeufer",
       "date": "Sonntag, 22. März 2026 • 10:30 - 13:30",
       "location": "Berlin Plänterwald • Spreepark Art Space"
-    }
+    },
+    "eyebrow": "Termine",
+    "follow": "Neue Termine kündigen wir auf Instagram an"
   },
   "events": {
     "title": "Vergangene Veranstaltungen",
@@ -80,12 +87,19 @@
       "description": "Kostenlose Feier mit traditioneller kolumbianischer Live-Musik, öko-somatischer Praxis, Wassergesang (cantoalagua) und energetischer Reinigung am Spreeufer",
       "date": "22. März 2026",
       "location": "Berlin Plänterwald • Spreepark Art Space"
-    }
+    },
+    "eyebrow": "Live"
   },
   "contact": {
-    "title": "Kontakt"
+    "title": "Kontakt",
+    "eyebrow": "Booking",
+    "lead": "Konzerte, Festivals, Kultur- und private Veranstaltungen. Schreib uns, wir melden uns bald.",
+    "playedAt": "Wir haben gespielt bei"
   },
   "footer": {
     "text": "Traditionelle kolumbianische Musik in Berlin"
+  },
+  "meta": {
+    "description": "CUMBÉ ist ein Berliner Ensemble für kolumbianische Gaitas und Trommeln aus den Montes de María. Traditionelle kolumbianische Livemusik für Festivals, Konzerte und Events."
   }
 }

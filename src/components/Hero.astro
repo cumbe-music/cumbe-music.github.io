@@ -11,10 +11,15 @@ const t = useTranslations(lang);
 ---
 
 <section id="hero" class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
   <div class="hero-content">
+    <p class="eyebrow">{t('hero.eyebrow')}</p>
     <h1 class="brand-name">CUMBÉ</h1>
     <p class="tagline">{t('hero.tagline')}</p>
-    <p class="location">{t('hero.location')}</p>
+    <div class="ctas">
+      <a href="#contact" class="cta cta-primary">{t('hero.ctaBook')}</a>
+      <a href="#about" class="cta cta-ghost">{t('hero.ctaAbout')}</a>
+    </div>
   </div>
   <a href="#about" class="scroll-indicator">
     <span>↓</span>
@@ -24,6 +29,7 @@ const t = useTranslations(lang);
 <style>
   .hero {
     height: 100vh;
+    min-height: 560px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -33,9 +39,34 @@ const t = useTranslations(lang);
     overflow: hidden;
   }
 
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: url('/images/band/band.jpeg') center 38% / cover no-repeat;
+    filter: saturate(0.85);
+    transform: scale(1.04);
+    animation: slowZoom 24s ease-out both;
+  }
+
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(0, 26, 40, 0.78) 0%, rgba(0, 26, 40, 0.62) 40%, rgba(0, 26, 40, 0.92) 85%, #002D42 100%),
+      linear-gradient(90deg, rgba(0, 45, 66, 0.45), rgba(0, 45, 66, 0.15), rgba(0, 45, 66, 0.45));
+  }
+
+  @keyframes slowZoom {
+    from { transform: scale(1.12); }
+    to { transform: scale(1.04); }
+  }
+
   .hero::before {
     content: '';
     position: absolute;
+    z-index: 1;
+    pointer-events: none;
     top: 0;
     left: 0;
     right: 0;
@@ -53,7 +84,69 @@ const t = useTranslations(lang);
 
   .hero-content {
     text-align: center;
-    z-index: 1;
+    z-index: 2;
+    padding: 0 1.5rem;
+  }
+
+  .eyebrow {
+    font-size: clamp(0.7rem, 1.4vw, 0.85rem);
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.75);
+    margin-bottom: 1.5rem;
+    animation: fadeInUp 1s ease-out both;
+  }
+
+  .ctas {
+    display: flex;
+    gap: 0.9rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 2.5rem;
+    animation: fadeInUp 1s ease-out 0.4s both;
+  }
+
+  .cta {
+    display: inline-block;
+    padding: 0.9rem 1.9rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: all 0.25s ease;
+  }
+
+  .cta-primary {
+    background: var(--verde);
+    color: var(--azul);
+    box-shadow: 0 10px 30px rgba(195, 248, 140, 0.2);
+  }
+
+  .cta-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 36px rgba(195, 248, 140, 0.35);
+  }
+
+  .cta-ghost {
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    color: var(--blanco);
+    backdrop-filter: blur(4px);
+  }
+
+  .cta-ghost:hover {
+    border-color: var(--verde);
+    color: var(--verde);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-bg { animation: none; }
+  }
+
+  @media (max-width: 600px) {
+    .eyebrow { letter-spacing: 0.18em; font-size: 0.66rem; }
+    .tagline { max-width: 22em; margin: 0 auto; line-height: 1.7; }
+    .cta { padding: 0.85rem 1.5rem; font-size: 0.9rem; }
   }
 
   .subtitle {
@@ -75,7 +168,7 @@ const t = useTranslations(lang);
     letter-spacing: 0.1em;
     line-height: 0.85;
     margin-bottom: 0.4em;
-    text-shadow: 0 0 40px rgba(195, 248, 140, 0.3);
+    text-shadow: 0 0 40px rgba(195, 248, 140, 0.3), 0 4px 30px rgba(0, 0, 0, 0.35);
     animation: fadeInUp 1s ease-out;
   }
 
@@ -107,6 +200,7 @@ const t = useTranslations(lang);
     text-decoration: none;
     transition: all 0.3s ease;
     z-index: 10;
+    opacity: 0.7;
   }
 
   .scroll-indicator:hover {

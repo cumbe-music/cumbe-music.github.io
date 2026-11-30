@@ -1,5 +1,5 @@
 ---
-import { getLangFromUrl } from '../i18n/utils';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
 
 interface Props {
   title: string;
@@ -7,6 +7,27 @@ interface Props {
 
 const { title } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const description = t('meta.description');
+
+const SITE = 'https://cumbe-music.github.io';
+const paths = { en: '/', es: '/es/', de: '/de/' };
+const canonical = SITE + paths[lang];
+const ogImage = SITE + '/images/band/band.jpeg';
+const ogLocale = { es: 'es_CO', en: 'en_US', de: 'de_DE' }[lang];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'MusicGroup',
+  name: 'CUMBÉ',
+  url: SITE,
+  image: ogImage,
+  description,
+  genre: ['Gaita', 'Cumbia', 'Música tradicional colombiana'],
+  foundingLocation: { '@type': 'Place', name: 'Berlin, Germany' },
+  email: 'cumbe.berlin@proton.me',
+  sameAs: ['https://instagram.com/cumbe_music'],
+};
 ---
 
 <!DOCTYPE html>
@@ -15,6 +36,28 @@ const lang = getLangFromUrl(Astro.url);
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{title}</title>
+  <meta name="description" content={description}>
+  <meta name="theme-color" content="#001a28">
+  <link rel="canonical" href={canonical}>
+  <link rel="alternate" hreflang="en" href={SITE + '/'}>
+  <link rel="alternate" hreflang="es" href={SITE + '/es/'}>
+  <link rel="alternate" hreflang="de" href={SITE + '/de/'}>
+  <link rel="alternate" hreflang="x-default" href={SITE + '/'}>
+
+  <!-- Vista previa al compartir (WhatsApp, Instagram, etc.) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CUMBÉ">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:image" content={ogImage}>
+  <meta property="og:image:alt" content="CUMBÉ">
+  <meta property="og:locale" content={ogLocale}>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content={title}>
+  <meta name="twitter:description" content={description}>
+  <meta name="twitter:image" content={ogImage}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=6">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,6 +65,16 @@ const lang = getLangFromUrl(Astro.url);
 </head>
 <body>
   <slot />
+  <script>
+    // Aparición suave de las secciones al hacer scroll
+    const els = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      els.forEach(el => { el.classList.add('pending'); io.observe(el); });
+    }
+  </script>
   <style is:global>
     /* Color Palette */
     :root {
@@ -66,13 +119,52 @@ const lang = getLangFromUrl(Astro.url);
       background-color: #001a28;
     }
 
+    .section-eyebrow {
+      display: block;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--naranja);
+      margin-bottom: 0.9rem;
+    }
+
     .section-title {
       font-family: 'Montserrat Alternates', sans-serif;
-      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
       color: var(--verde);
-      margin-bottom: 3rem;
+      margin-bottom: 3.5rem;
       text-align: center;
       font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 48px;
+      height: 3px;
+      border-radius: 3px;
+      background: var(--naranja);
+      margin: 1.25rem auto 0;
+      opacity: 0.85;
+    }
+
+    /* Aparición al hacer scroll */
+    .reveal.pending {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.pending.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--verde);
+      outline-offset: 3px;
     }
 
     /* Responsive Design */
@@ -82,7 +174,11 @@ const lang = getLangFromUrl(Astro.url);
       }
 
       .container {
-        padding: 0 1rem;
+        padding: 0 1.25rem;
+      }
+
+      .section-title {
+        margin-bottom: 2.5rem;
       }
     }
   </style>

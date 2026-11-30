@@ -9,13 +9,17 @@
   },
   "hero": {
     "tagline": "Música de gaitas y tambores de Colombia en Berlín",
-    "location": "Berlín, Alemania"
+    "location": "Berlín, Alemania",
+    "eyebrow": "Gaitas · Tambores · Montes de María",
+    "ctaBook": "Contratar a CUMBÉ",
+    "ctaAbout": "Conócenos"
   },
   "about": {
     "title": "Sobre Nosotros",
     "p1": "Un espacio de encuentro para preservar y difundir el sonido ancestral de las gaitas largas de los Montes de María.",
     "p2": "Gaita macho, gaita hembra, tambores y maracas en su formato tradicional campesino, con apertura a nuevos diálogos musicales.",
-    "addPhoto": "Foto del grupo"
+    "addPhoto": "Foto del grupo",
+    "eyebrow": "La banda"
   },
   "members": {
     "title": "Integrantes",
@@ -36,7 +40,8 @@
     },
     "member6": {
       "instrument": "Gaita Hembra"
-    }
+    },
+    "eyebrow": "Quiénes somos"
   },
   "nextGigs": {
     "title": "Próximas Presentaciones",
@@ -47,7 +52,9 @@
       "description": "Únete a esta celebración GRATUITA con música tradicional colombiana en vivo, práctica eco somática, canto al agua (cantoalagua) y limpieza energética junto al río Spree",
       "date": "Domingo 22 de marzo, 2026 • 10:30 - 13:30",
       "location": "Berlín Plänterwald • Spreepark Art Space"
-    }
+    },
+    "eyebrow": "Agenda",
+    "follow": "Anunciamos las fechas en Instagram"
   },
   "events": {
     "title": "Eventos Pasados",
@@ -80,12 +87,19 @@
       "description": "Celebración gratuita con música tradicional colombiana en vivo, práctica eco somática, canto al agua (cantoalagua) y limpieza energética junto al río Spree",
       "date": "22 de marzo, 2026",
       "location": "Berlín Plänterwald • Spreepark Art Space"
-    }
+    },
+    "eyebrow": "En vivo"
   },
   "contact": {
-    "title": "Contacto"
+    "title": "Contacto",
+    "eyebrow": "Booking",
+    "lead": "Conciertos, festivales, eventos culturales y privados. Escríbenos y te respondemos pronto.",
+    "playedAt": "Hemos tocado en"
   },
   "footer": {
     "text": "Música tradicional colombiana en Berlín"
+  },
+  "meta": {
+    "description": "CUMBÉ es un grupo de gaitas y tambores de los Montes de María en Berlín. Música tradicional colombiana en vivo para festivales, conciertos y eventos."
   }
 }

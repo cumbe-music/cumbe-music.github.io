@@ -11,7 +11,14 @@ const t = useTranslations(lang);
 ---
 
 <footer class="footer">
-  <p>&copy; 2025 CUMBÉ - {t('footer.text')}</p>
+  <div class="footer-inner">
+    <span class="footer-brand">CUMBÉ</span>
+    <p>&copy; {new Date().getFullYear()} CUMBÉ · {t('footer.text')}</p>
+    <nav class="footer-links">
+      <a href="mailto:cumbe.berlin@proton.me">Email</a>
+      <a href="https://instagram.com/cumbe_music" target="_blank" rel="noopener noreferrer">Instagram</a>
+    </nav>
+  </div>
 </footer>
 
 <style>
@@ -20,6 +27,38 @@ const t = useTranslations(lang);
     padding: 2rem 0;
     text-align: center;
     color: rgba(255, 255, 255, 0.6);
-    font-size: 0.9rem;
+    font-size: 0.85rem;
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-brand {
+    font-family: 'Montserrat Alternates', sans-serif;
+    font-weight: 900;
+    letter-spacing: 0.15em;
+    color: var(--verde);
+  }
+
+  .footer-links { display: flex; gap: 1.25rem; }
+
+  .footer-links a {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--verde); }
+
+  @media (max-width: 600px) {
+    .footer-inner { flex-direction: column; text-align: center; }
   }
 </style>

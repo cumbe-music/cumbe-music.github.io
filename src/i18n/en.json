@@ -9,13 +9,17 @@
   },
   "hero": {
     "tagline": "Colombian gaitas and drums music in Berlin",
-    "location": "Berlin, Germany"
+    "location": "Berlin, Germany",
+    "eyebrow": "Gaitas · Drums · Montes de María",
+    "ctaBook": "Book CUMBÉ",
+    "ctaAbout": "Meet the band"
   },
   "about": {
     "title": "About Us",
     "p1": "A gathering space to preserve and spread the ancestral sound of the long gaitas from Montes de María.",
     "p2": "Gaita macho, gaita hembra, drums and maracas in their traditional rural format, open to new musical dialogues.",
-    "addPhoto": "Band photo"
+    "addPhoto": "Band photo",
+    "eyebrow": "The band"
   },
   "members": {
     "title": "Members",
@@ -36,7 +40,8 @@
     },
     "member6": {
       "instrument": "Gaita Hembra"
-    }
+    },
+    "eyebrow": "Who we are"
   },
   "nextGigs": {
     "title": "Next Gigs",
@@ -47,7 +52,9 @@
       "description": "Join us for a FREE celebration with live traditional Colombian music, eco somatic practice, water chanting (cantoalagua), and energetic cleansing by the Spree River",
       "date": "Sunday, March 22, 2026 • 10:30 - 13:30",
       "location": "Berlin Plänterwald • Spreepark Art Space"
-    }
+    },
+    "eyebrow": "Agenda",
+    "follow": "We announce new dates on Instagram"
   },
   "events": {
     "title": "Past Events",
@@ -80,12 +87,19 @@
       "description": "Free celebration with live traditional Colombian music, eco somatic practice, water chanting (cantoalagua), and energetic cleansing by the Spree River",
       "date": "March 22, 2026",
       "location": "Berlin Plänterwald • Spreepark Art Space"
-    }
+    },
+    "eyebrow": "Live"
   },
   "contact": {
-    "title": "Contact"
+    "title": "Contact",
+    "eyebrow": "Booking",
+    "lead": "Concerts, festivals, cultural and private events. Write to us and we will get back to you soon.",
+    "playedAt": "We have played at"
   },
   "footer": {
     "text": "Traditional Colombian music in Berlin"
+  },
+  "meta": {
+    "description": "CUMBÉ is a Berlin-based ensemble of Colombian gaitas and drums from the Montes de María. Traditional Colombian music live for festivals, concerts and events."
   }
 }

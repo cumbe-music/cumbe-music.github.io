@@ -1,7 +1,6 @@
 ---
 import { useTranslations } from '../i18n/utils';
 import type { Language } from '../i18n/utils';
-import ScrollArrow from './ScrollArrow.astro';
 
 interface Props {
   lang: Language;
@@ -14,8 +13,9 @@ const t = useTranslations(lang);
 const hasUpcomingEvents = false;
 ---
 
-<section id="next-gigs" class="section">
+<section id="next-gigs" class="section section-tight">
   <div class="container">
+    <span class="section-eyebrow">{t('nextGigs.eyebrow')}</span>
     <h2 class="section-title">{t('nextGigs.title')}</h2>
 
     {hasUpcomingEvents ? (
@@ -36,26 +36,27 @@ const hasUpcomingEvents = false;
       </div>
     ) : (
       <!-- COMING SOON MODE: Display placeholder when no upcoming events -->
-      <div class="coming-soon-container">
-        <div class="coming-soon-card">
-          <div class="coming-soon-content">
-            <h3 class="coming-soon-title">{t('nextGigs.comingSoon')}</h3>
-            <p class="coming-soon-text">{t('nextGigs.stayTuned')}</p>
-            <div class="dots">
-              <span class="dot"></span>
-              <span class="dot"></span>
-              <span class="dot"></span>
-            </div>
-          </div>
-        </div>
+      <div class="coming-soon-container reveal">
+        <a class="coming-soon-card" href="https://instagram.com/cumbe_music" target="_blank" rel="noopener noreferrer">
+          <span class="dots" aria-hidden="true">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </span>
+          <span class="coming-soon-text">
+            <strong class="coming-soon-title">{t('nextGigs.comingSoon')}</strong>
+            <span>{t('nextGigs.follow')} · @cumbe_music</span>
+          </span>
+          <span class="coming-soon-arrow" aria-hidden="true">→</span>
+        </a>
       </div>
     )}
-
-    <ScrollArrow targetSection="events" />
   </div>
 </section>
 
 <style>
+  .section-tight { padding-bottom: 2rem; }
+
   /* Event Card Styles (for active events) */
   .events-container {
     display: grid;
@@ -152,83 +153,73 @@ const hasUpcomingEvents = false;
   .coming-soon-container {
     display: flex;
     justify-content: center;
-    align-items: center;
-    min-height: 400px;
   }
 
   .coming-soon-card {
-    background: linear-gradient(135deg, rgba(195, 248, 140, 0.05) 0%, rgba(217, 101, 24, 0.05) 100%);
-    padding: 4rem 3rem;
-    border-radius: 30px;
-    border: 2px dashed rgba(195, 248, 140, 0.3);
-    text-align: center;
-    max-width: 600px;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    max-width: 640px;
     width: 100%;
+    padding: 1.4rem 1.75rem;
+    border-radius: 18px;
+    border: 1px solid rgba(195, 248, 140, 0.2);
+    background: linear-gradient(135deg, rgba(195, 248, 140, 0.05) 0%, rgba(217, 101, 24, 0.05) 100%);
+    text-decoration: none;
+    color: inherit;
     transition: all 0.3s ease;
   }
 
   .coming-soon-card:hover {
     border-color: var(--verde);
-    box-shadow: 0 20px 50px rgba(195, 248, 140, 0.2);
-    transform: translateY(-5px);
+    box-shadow: 0 14px 40px rgba(195, 248, 140, 0.12);
+    transform: translateY(-3px);
   }
 
-  .coming-soon-content {
+  .coming-soon-text {
+    flex: 1;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 1.5rem;
+    gap: 0.2rem;
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.8);
   }
 
   .coming-soon-title {
     font-family: 'Montserrat Alternates', sans-serif;
-    font-size: clamp(2rem, 5vw, 3rem);
+    font-size: 1.25rem;
     color: var(--verde);
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    margin: 0;
+    font-weight: 700;
   }
 
-  .coming-soon-text {
-    color: var(--blanco);
-    font-size: 1.2rem;
-    font-weight: 300;
-    opacity: 0.9;
-    margin: 0;
+  .coming-soon-arrow {
+    color: var(--verde);
+    font-size: 1.3rem;
+    transition: transform 0.25s ease;
   }
+
+  .coming-soon-card:hover .coming-soon-arrow { transform: translateX(4px); }
 
   .dots {
     display: flex;
-    gap: 0.75rem;
-    margin-top: 1rem;
+    gap: 0.4rem;
   }
 
   .dot {
-    width: 12px;
-    height: 12px;
+    width: 9px;
+    height: 9px;
     background-color: var(--verde);
     border-radius: 50%;
     animation: pulse 1.5s ease-in-out infinite;
   }
 
-  .dot:nth-child(2) {
-    animation-delay: 0.3s;
-  }
-
-  .dot:nth-child(3) {
-    animation-delay: 0.6s;
-  }
+  .dot:nth-child(2) { animation-delay: 0.3s; }
+  .dot:nth-child(3) { animation-delay: 0.6s; }
 
   @keyframes pulse {
-    0%, 100% {
-      opacity: 1;
-      transform: scale(1);
-    }
-    50% {
-      opacity: 0.3;
-      transform: scale(0.8);
-    }
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.3; transform: scale(0.8); }
   }
 
   @media (max-width: 768px) {
@@ -241,7 +232,9 @@ const hasUpcomingEvents = false;
     }
 
     .coming-soon-card {
-      padding: 3rem 2rem;
+      padding: 1.2rem 1.25rem;
+      gap: 1rem;
     }
+    .dots { display: none; }
   }
 </style>
