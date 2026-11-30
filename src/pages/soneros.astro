@@ -149,38 +149,22 @@ const stats = {
       letter-spacing: 0.08em;
     }
 
-    /* Stats bar */
-    .stats-bar {
-      display: flex;
-      justify-content: center;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      margin-bottom: 2.5rem;
+    /* Toolbar fija (buscador + filtros) */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(0,26,40,0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      margin: 0 -1.5rem 3rem;
+      padding: 1rem 1.5rem 0.9rem;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
     }
-
-    .stat-item {
-      background: rgba(195,248,140,0.06);
-      border: 1px solid rgba(195,248,140,0.18);
-      border-radius: 10px;
-      padding: 0.75rem 1.25rem;
-      text-align: center;
-      min-width: 80px;
-    }
-
-    .stat-item strong {
-      display: block;
-      font-family: var(--font-head);
-      font-size: 1.8rem;
-      color: var(--verde);
-      line-height: 1;
-    }
-
-    .stat-item span {
-      font-size: 0.68rem;
-      color: rgba(255,255,255,0.45);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
+    .toolbar.stuck { border-bottom-color: rgba(195,248,140,0.12); }
+    .toolbar .search-bar { margin-bottom: 0.85rem; }
+    .toolbar .filters-bar { margin-bottom: 0; }
 
     /* Search */
     .search-bar {
@@ -245,6 +229,7 @@ const stats = {
     }
 
     .filter-btn:hover { border-color: var(--verde); color: var(--verde); }
+    .filter-btn[style]:hover { border-color: var(--c); color: var(--c); }
 
     .filter-btn.active {
       background: var(--verde);
@@ -252,6 +237,25 @@ const stats = {
       color: var(--azul);
       font-weight: 600;
     }
+
+    .filter-btn .dot {
+      display: inline-block;
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      margin-right: 0.45rem;
+      vertical-align: 1px;
+    }
+    .filter-btn .n {
+      margin-left: 0.4rem;
+      font-size: 0.72rem;
+      opacity: 0.55;
+    }
+    .filter-btn.active[style] {
+      background: var(--c);
+      border-color: var(--c);
+      color: var(--azul);
+    }
+    .filter-btn.active .dot { background: var(--azul) !important; }
 
     /* Sections */
     .repertoire-section { margin-bottom: 4.5rem; }
@@ -294,14 +298,89 @@ const stats = {
       overflow: hidden;
       text-decoration: none;
       color: inherit;
-      transition: border-color 0.2s, transform 0.2s, background 0.2s;
+      transition: border-color 0.2s, transform 0.2s, background 0.2s, box-shadow 0.2s;
+      border-left: 3px solid var(--ritmo, rgba(255,255,255,0.15));
+      position: relative;
     }
 
     .song-card:hover {
       border-color: rgba(195,248,140,0.3);
+      border-left-color: var(--ritmo, rgba(255,255,255,0.15));
       background: rgba(255,255,255,0.07);
       transform: translateY(-2px);
+      box-shadow: -6px 0 18px -10px var(--ritmo, transparent);
     }
+
+    .song-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.9rem;
+      margin-top: 0.55rem;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.5);
+    }
+    .song-meta b { color: rgba(255,255,255,0.8); font-weight: 600; }
+
+    /* Botón de setlist en la card */
+    .set-btn {
+      position: absolute;
+      top: 0.85rem;
+      right: 0.85rem;
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,0.18);
+      background: rgba(0,26,40,0.6);
+      color: rgba(255,255,255,0.5);
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s;
+      font-family: var(--font-body);
+    }
+    .set-btn:hover { border-color: var(--verde); color: var(--verde); }
+    .set-btn.on {
+      background: var(--verde);
+      border-color: var(--verde);
+      color: var(--azul);
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+    .song-card .card-body { padding-right: 3.2rem; }
+
+    /* Barra flotante del setlist */
+    .setlist-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 1.25rem;
+      transform: translate(-50%, 150%);
+      background: var(--azul);
+      border: 1.5px solid rgba(195,248,140,0.35);
+      border-radius: 999px;
+      padding: 0.45rem 0.45rem 0.45rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+      transition: transform 0.25s ease;
+      z-index: 60;
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+    .setlist-bar.show { transform: translate(-50%, 0); }
+    .setlist-bar strong { color: var(--verde); }
+    .setlist-bar a, .setlist-bar button {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      border-radius: 999px;
+      padding: 0.45rem 1rem;
+      cursor: pointer;
+      text-decoration: none;
+      border: none;
+    }
+    .setlist-bar a { background: var(--verde); color: var(--azul); font-weight: 600; }
+    .setlist-bar button { background: transparent; color: rgba(255,255,255,0.45); padding: 0.45rem 0.5rem; }
+    .setlist-bar button:hover { color: white; }
 
     .card-body { padding: 1.25rem 1.25rem 1rem; }
 
@@ -383,8 +462,12 @@ const stats = {
     @media (max-width: 600px) {
       .songs-grid { grid-template-columns: 1fr; }
       .page-header h1 { font-size: 2.2rem; }
-      .stat-item { min-width: 70px; padding: 0.6rem 1rem; }
-      .stat-item strong { font-size: 1.5rem; }
+      .page-header { padding: 2rem 0 1.5rem; margin-bottom: 1.25rem; }
+      .toolbar { margin-bottom: 2rem; }
+      .filters-bar { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; }
+      .filters-bar::-webkit-scrollbar { display: none; }
+      .filter-btn { flex-shrink: 0; }
+      .search-clear { right: 0.75rem; }
     }
   </style>
 </head>
@@ -410,29 +493,21 @@ const stats = {
       <p>Repertorio de la banda</p>
     </header>
 
-    <div class="stats-bar">
-      <div class="stat-item"><strong>{stats.total}</strong><span>Canciones</span></div>
-      <div class="stat-item"><strong>{stats.gaitas}</strong><span>Gaitas</span></div>
-      <div class="stat-item"><strong>{stats.puyas}</strong><span>Puyas</span></div>
-      <div class="stat-item"><strong>{stats.porros}</strong><span>Porros</span></div>
-      <div class="stat-item"><strong>{stats.cumbias}</strong><span>Cumbias</span></div>
-      <div class="stat-item"><strong>{stats.merengues}</strong><span>Merengues</span></div>
-      <div class="stat-item"><strong>{stats.bullerengues}</strong><span>Bullerengues</span></div>
-    </div>
+    <div class="toolbar" id="toolbar">
+      <div class="search-bar">
+        <input class="search-input" id="search-input" type="search" placeholder="Buscar canción, autor, ritmo..." autocomplete="off" />
+        <button class="search-clear" id="search-clear" aria-label="Limpiar">✕</button>
+      </div>
 
-    <div class="search-bar">
-      <input class="search-input" id="search-input" type="search" placeholder="Buscar canción, autor, ritmo..." autocomplete="off" />
-      <button class="search-clear" id="search-clear" aria-label="Limpiar">✕</button>
-    </div>
-
-    <div class="filters-bar">
-      <button class="filter-btn active" data-filter="all">Todos</button>
-      <button class="filter-btn" data-filter="gaita-corrida">Gaita Corrida</button>
-      <button class="filter-btn" data-filter="porro">Porro</button>
-      <button class="filter-btn" data-filter="cumbia">Cumbia</button>
-      <button class="filter-btn" data-filter="puya">Puya</button>
-      <button class="filter-btn" data-filter="merengue">Merengue</button>
-      <button class="filter-btn" data-filter="bullerengue">Bullerengue</button>
+      <div class="filters-bar">
+        <button class="filter-btn active" data-filter="all">Todos<span class="n">{stats.total}</span></button>
+        <button class="filter-btn" data-filter="gaita-corrida" style="--c:#C3F88C"><span class="dot" style="background:#C3F88C"></span>Gaita Corrida<span class="n">{stats.gaitas}</span></button>
+        <button class="filter-btn" data-filter="porro" style="--c:#D96518"><span class="dot" style="background:#D96518"></span>Porro<span class="n">{stats.porros}</span></button>
+        <button class="filter-btn" data-filter="cumbia" style="--c:#5BC4F0"><span class="dot" style="background:#5BC4F0"></span>Cumbia<span class="n">{stats.cumbias}</span></button>
+        <button class="filter-btn" data-filter="puya" style="--c:#FF7B7B"><span class="dot" style="background:#FF7B7B"></span>Puya<span class="n">{stats.puyas}</span></button>
+        <button class="filter-btn" data-filter="merengue" style="--c:#FFD166"><span class="dot" style="background:#FFD166"></span>Merengue<span class="n">{stats.merengues}</span></button>
+        <button class="filter-btn" data-filter="bullerengue" style="--c:#F4A3C8"><span class="dot" style="background:#F4A3C8"></span>Bullerengue<span class="n">{stats.bullerengues}</span></button>
+      </div>
     </div>
 
     <main>
@@ -444,6 +519,12 @@ const stats = {
         <div class="songs-grid" id="grid-canciones"></div>
       </section>
     </main>
+
+    <div class="setlist-bar" id="setlist-bar">
+      <span>Setlist · <strong id="setlist-n">0</strong></span>
+      <button id="setlist-clear" type="button">Limpiar</button>
+      <a href="/soneros/setlist">Ver setlist →</a>
+    </div>
 
     <footer class="page-footer">
       <p>CUMBÉ · Berlín · 2026</p>
@@ -465,6 +546,7 @@ const stats = {
       'puya':          '#FF7B7B',
       'merengue':      '#FFD166',
       'vallenato':     '#C77DFF',
+      'bullerengue':   '#F4A3C8',
       'otros':         'rgba(255,255,255,0.45)',
     };
 
@@ -536,10 +618,54 @@ const stats = {
     // RENDERIZADO
     // ————————————————————————————————————————
     function renderTodo() {
+      // Si llegó por un link de setlist compartido, llevarlo allá después de entrar
+      let pendiente = null;
+      try { pendiente = sessionStorage.getItem('cumbe-setlist-pendiente'); sessionStorage.removeItem('cumbe-setlist-pendiente'); } catch {}
+      if (pendiente) { location.replace('/soneros/setlist' + pendiente); return; }
       const grid = document.getElementById('grid-canciones');
       grid.innerHTML = '';
       cancionesData.forEach(cancion => grid.appendChild(crearCard(cancion)));
       iniciarFiltros();
+      iniciarSetlist();
+      const toolbar = document.getElementById('toolbar');
+      new IntersectionObserver(([e]) => toolbar.classList.toggle('stuck', e.intersectionRatio < 1),
+        { threshold: [1], rootMargin: '-1px 0px 0px 0px' }).observe(toolbar);
+    }
+
+    // ————————————————————————————————————————
+    // SETLIST (se guarda en este navegador)
+    // ————————————————————————————————————————
+    function leerSetlist() {
+      try { return JSON.parse(localStorage.getItem('cumbe-setlist') || '[]'); } catch { return []; }
+    }
+    function guardarSetlist(lista) {
+      try { localStorage.setItem('cumbe-setlist', JSON.stringify(lista)); } catch {}
+      pintarSetlist();
+    }
+    function pintarSetlist() {
+      const lista = leerSetlist();
+      document.querySelectorAll('.set-btn').forEach(b => {
+        const i = lista.indexOf(b.dataset.slug);
+        b.classList.toggle('on', i >= 0);
+        b.textContent = i >= 0 ? String(i + 1) : '+';
+        b.title = i >= 0 ? 'Quitar del setlist' : 'Añadir al setlist';
+      });
+      document.getElementById('setlist-n').textContent = lista.length;
+      document.getElementById('setlist-bar').classList.toggle('show', lista.length > 0);
+    }
+    function iniciarSetlist() {
+      document.getElementById('grid-canciones').addEventListener('click', (e) => {
+        const btn = e.target.closest('.set-btn');
+        if (!btn) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const lista = leerSetlist();
+        const i = lista.indexOf(btn.dataset.slug);
+        if (i >= 0) lista.splice(i, 1); else lista.push(btn.dataset.slug);
+        guardarSetlist(lista);
+      });
+      document.getElementById('setlist-clear').addEventListener('click', () => guardarSetlist([]));
+      pintarSetlist();
     }
 
     function crearCard(cancion) {
@@ -550,7 +676,8 @@ const stats = {
       card.href = '/soneros/' + slug;
       card.className = 'song-card';
       card.dataset.cats = categorias.join(' ');
-      card.dataset.busqueda = [cancion.titulo, ...cancion.aliases, cancion.autor, cancion.ritmo]
+      card.style.setProperty('--ritmo', RITMO_COLORES[categorias[0]]);
+      card.dataset.busqueda = [cancion.titulo, ...cancion.aliases, cancion.autor, cancion.ritmo, cancion.voz || '']
         .join(' ').toLowerCase();
 
       const partes = cancion.ritmo.split('·').map(s => s.trim());
@@ -568,6 +695,13 @@ const stats = {
         ? `<p class="song-autor">${cancion.autor}</p>`
         : '';
 
+      const meta = [
+        cancion.tono && `Tono <b>${cancion.tono}</b>`,
+        cancion.tempo && `<b>${cancion.tempo}</b> bpm`,
+        cancion.voz && `Voz <b>${cancion.voz}</b>`,
+      ].filter(Boolean);
+      const metaHtml = meta.length ? `<div class="song-meta">${meta.map(m => `<span>${m}</span>`).join('')}</div>` : '';
+
       const tieneLetraHtml = cancion.letra
         ? `<span class="tiene-letra">Tiene letra</span>`
         : `<span></span>`;
@@ -578,7 +712,9 @@ const stats = {
           <h3 class="song-title">${cancion.titulo}</h3>
           ${aliasHtml}
           ${autorHtml}
+          ${metaHtml}
         </div>
+        <button class="set-btn" type="button" data-slug="${slug}">+</button>
         <div class="card-footer">
           ${tieneLetraHtml}
           <span class="card-arrow">→</span>

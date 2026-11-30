@@ -17,6 +17,7 @@ export const RITMO_COLORES = {
   'puya':          '#FF7B7B',
   'merengue':      '#FFD166',
   'vallenato':     '#C77DFF',
+  'bullerengue':   '#F4A3C8',
   'otros':         'rgba(255,255,255,0.45)',
 };
 
@@ -38,6 +39,11 @@ export function categorizarRitmo(ritmo) {
   return [...new Set(cats)];
 }
 
+// Campos opcionales por canción (solo se muestran si existen):
+//   tono: "Dm",          // tonalidad
+//   tempo: 120,          // bpm
+//   voz: "Silvia",       // quién canta
+//   grabacion: "https://youtube.com/...",  // referencia para estudiar
 export const canciones = [
 
   // ——— REPERTORIO ENSAYADO (18) ———

@@ -1,0 +1,340 @@
+---
+// Setlist de CUMBÉ · /soneros/setlist
+// Se arma marcando canciones con "+" en /soneros. Se guarda en el navegador
+// y se comparte con un link (?set=slug1,slug2,...).
+import { canciones, slugify, categorizarRitmo, RITMO_COLORES } from '../../data/repertorio.js';
+
+const indice = canciones.map(c => {
+  const cat = categorizarRitmo(c.ritmo)[0];
+  return {
+    slug: slugify(c.titulo),
+    titulo: c.titulo,
+    ritmo: c.ritmo,
+    autor: c.autor || '',
+    tono: c.tono || '',
+    color: RITMO_COLORES[cat],
+  };
+});
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Setlist · CUMBÉ</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=6" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style is:global>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --verde: #C3F88C;
+      --azul: #002D42;
+      --azul-dark: #001a28;
+      --naranja: #D96518;
+      --blanco: #ffffff;
+      --font-head: 'Montserrat Alternates', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--azul-dark);
+      color: var(--blanco);
+      min-height: 100vh;
+    }
+
+    #app {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 5rem;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(255,255,255,0.45);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--verde); }
+
+    .page-header {
+      margin: 3rem 0 2rem;
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+    .page-header h1 {
+      font-family: var(--font-head);
+      font-size: clamp(1.8rem, 6vw, 2.6rem);
+      font-weight: 900;
+      color: var(--verde);
+      letter-spacing: 0.04em;
+    }
+    .count-badge {
+      background: var(--naranja);
+      color: white;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+    .btn {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      border-radius: 999px;
+      padding: 0.5rem 1.1rem;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1.5px solid rgba(255,255,255,0.18);
+      background: transparent;
+      color: rgba(255,255,255,0.65);
+      transition: all 0.2s;
+    }
+    .btn:hover { border-color: var(--verde); color: var(--verde); }
+    .btn.primary { background: var(--verde); border-color: var(--verde); color: var(--azul); font-weight: 600; }
+    .btn.primary:hover { background: #a8e070; color: var(--azul); }
+
+    .aviso {
+      background: rgba(195,248,140,0.06);
+      border: 1px solid rgba(195,248,140,0.2);
+      border-radius: 10px;
+      padding: 0.9rem 1.1rem;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .lista { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+
+    .item {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-left: 3px solid var(--ritmo, rgba(255,255,255,0.15));
+      border-radius: 12px;
+      padding: 0.8rem 0.8rem 0.8rem 1rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .item:hover { background: rgba(255,255,255,0.07); }
+
+    .num {
+      font-family: var(--font-head);
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: rgba(255,255,255,0.25);
+      min-width: 1.6rem;
+      text-align: center;
+    }
+
+    .info { flex: 1; min-width: 0; text-decoration: none; color: inherit; }
+    .info .t {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 1rem;
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .info .r {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 0.25rem;
+      display: block;
+      opacity: 0.85;
+    }
+    .info:hover .t { color: var(--verde); }
+
+    .mover { display: flex; gap: 0.3rem; }
+    .mini {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,0.14);
+      background: transparent;
+      color: rgba(255,255,255,0.5);
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: all 0.2s;
+      font-family: var(--font-body);
+    }
+    .mini:hover:not(:disabled) { border-color: var(--verde); color: var(--verde); }
+    .mini:disabled { opacity: 0.25; cursor: default; }
+    .mini.quitar:hover { border-color: #FF7B7B; color: #FF7B7B; }
+
+    .vacio {
+      text-align: center;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      padding: 3rem 1rem;
+      border: 1px dashed rgba(255,255,255,0.12);
+      border-radius: 12px;
+    }
+    .vacio a { color: var(--verde); }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 1.5rem;
+      transform: translate(-50%, 400%);
+      background: var(--verde);
+      color: var(--azul);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 0.6rem 1.2rem;
+      border-radius: 999px;
+      transition: transform 0.25s ease;
+    }
+    .toast.show { transform: translate(-50%, 0); }
+  </style>
+</head>
+<body>
+
+  <div id="app" style="display:none">
+    <a href="/soneros" class="back-link"><span>←</span> Repertorio</a>
+
+    <header class="page-header">
+      <h1>Setlist</h1>
+      <span class="count-badge" id="count">0</span>
+    </header>
+
+    <div id="aviso"></div>
+
+    <div class="actions" id="actions">
+      <a class="btn primary" id="empezar" href="#">▶ Empezar</a>
+      <button class="btn" id="compartir" type="button">Copiar link</button>
+      <button class="btn" id="limpiar" type="button">Limpiar</button>
+    </div>
+
+    <ol class="lista" id="lista"></ol>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script is:inline define:vars={{ indice }}>
+    if (sessionStorage.getItem('cumbe-soneros') !== '1') {
+      // El link compartido se conserva para después de entrar
+      try { if (location.search) sessionStorage.setItem('cumbe-setlist-pendiente', location.search); } catch {}
+      window.location.replace('/soneros');
+    } else {
+      document.getElementById('app').style.display = 'block';
+    }
+
+    const porSlug = Object.fromEntries(indice.map(c => [c.slug, c]));
+    const leer = () => { try { return JSON.parse(localStorage.getItem('cumbe-setlist') || '[]'); } catch { return []; } };
+    const guardar = (l) => { try { localStorage.setItem('cumbe-setlist', JSON.stringify(l)); } catch {} };
+
+    // ¿Viene de un link compartido?
+    const params = new URLSearchParams(location.search);
+    const compartida = (params.get('set') || '').split(',').filter(s => porSlug[s]);
+    let lista = compartida.length ? compartida : leer().filter(s => porSlug[s]);
+    const esCompartida = compartida.length > 0 && compartida.join(',') !== leer().join(',');
+
+    const esc = (t) => String(t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 1800);
+    }
+
+    function cambiar(nueva) {
+      lista = nueva;
+      guardar(lista);
+      history.replaceState(null, '', lista.length ? '?set=' + lista.join(',') : location.pathname);
+      document.getElementById('aviso').innerHTML = '';
+      pintar();
+    }
+
+    function pintar() {
+      document.getElementById('count').textContent = lista.length;
+      document.getElementById('actions').style.display = lista.length ? '' : 'none';
+      const setQ = '?set=' + encodeURIComponent(lista.join(','));
+      if (lista.length) document.getElementById('empezar').href = '/soneros/' + lista[0] + setQ;
+
+      const ol = document.getElementById('lista');
+      if (!lista.length) {
+        ol.innerHTML = `<li class="vacio">Todavía no hay canciones en el setlist.<br>Márcalas con <strong>+</strong> en el <a href="/soneros">repertorio</a>.</li>`;
+        return;
+      }
+      ol.innerHTML = lista.map((slug, i) => {
+        const c = porSlug[slug];
+        return `<li class="item" style="--ritmo:${c.color}">
+          <span class="num">${i + 1}</span>
+          <a class="info" href="/soneros/${slug}${setQ}">
+            <span class="t">${esc(c.titulo)}</span>
+            <span class="r" style="color:${c.color}">${esc(c.ritmo)}${c.tono ? ' · ' + esc(c.tono) : ''}</span>
+          </a>
+          <div class="mover">
+            <button class="mini" data-act="up" data-i="${i}" ${i === 0 ? 'disabled' : ''} aria-label="Subir">↑</button>
+            <button class="mini" data-act="down" data-i="${i}" ${i === lista.length - 1 ? 'disabled' : ''} aria-label="Bajar">↓</button>
+            <button class="mini quitar" data-act="del" data-i="${i}" aria-label="Quitar">✕</button>
+          </div>
+        </li>`;
+      }).join('');
+    }
+
+    document.getElementById('lista').addEventListener('click', (e) => {
+      const b = e.target.closest('.mini');
+      if (!b) return;
+      const i = +b.dataset.i;
+      const l = [...lista];
+      if (b.dataset.act === 'up') [l[i - 1], l[i]] = [l[i], l[i - 1]];
+      if (b.dataset.act === 'down') [l[i + 1], l[i]] = [l[i], l[i + 1]];
+      if (b.dataset.act === 'del') l.splice(i, 1);
+      cambiar(l);
+    });
+
+    document.getElementById('limpiar').addEventListener('click', () => cambiar([]));
+
+    document.getElementById('compartir').addEventListener('click', async () => {
+      const url = location.origin + '/soneros/setlist?set=' + lista.join(',');
+      try {
+        if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+          await navigator.share({ title: 'Setlist CUMBÉ', url });
+        } else {
+          await navigator.clipboard.writeText(url);
+          toast('Link copiado');
+        }
+      } catch {}
+    });
+
+    if (esCompartida) {
+      document.getElementById('aviso').innerHTML = `<div class="aviso">
+        <span>Estás viendo un setlist compartido.</span>
+        <button class="btn primary" id="adoptar" type="button">Guardarlo como mío</button>
+      </div>`;
+      document.getElementById('adoptar').addEventListener('click', () => { cambiar(lista); toast('Setlist guardado'); });
+    } else if (lista.length) {
+      history.replaceState(null, '', '?set=' + lista.join(','));
+    }
+
+    pintar();
+  </script>
+
+</body>
+</html>

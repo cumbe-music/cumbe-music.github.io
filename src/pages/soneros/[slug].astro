@@ -9,6 +9,13 @@ export function getStaticPaths() {
 }
 
 const { cancion } = Astro.props;
+const indice = canciones.map(c => ({ slug: slugify(c.titulo), titulo: c.titulo }));
+const miSlug = slugify(cancion.titulo);
+const pos = indice.findIndex(c => c.slug === miSlug);
+const prev = indice[pos - 1] || null;
+const next = indice[pos + 1] || null;
+const color = RITMO_COLORES[categorizarRitmo(cancion.ritmo)[0]];
+const ytMatch = cancion.grabacion && cancion.grabacion.match(/(?:youtu\.be\/|v=)([\w-]{11})/);
 
 // Formatear letra en el servidor
 function formatearLetra(texto) {
@@ -36,7 +43,7 @@ const badges = badgeParts.map(parte => {
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
-  <style>
+  <style is:global>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
@@ -59,7 +66,131 @@ const badges = badgeParts.map(parte => {
     #app {
       max-width: 640px;
       margin: 0 auto;
-      padding: 2rem 1.5rem 5rem;
+      padding: 2rem 1.5rem 7rem;
+      --letra-size: 1rem;
+    }
+
+    /* Barra superior: volver + controles */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+    .top-bar .back-nav { margin-bottom: 0; }
+
+    .controls { display: flex; gap: 0.4rem; align-items: center; }
+    .ctrl {
+      background: transparent;
+      border: 1.5px solid rgba(255,255,255,0.16);
+      color: rgba(255,255,255,0.55);
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      padding: 0.35rem 0.75rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      min-width: 34px;
+    }
+    .ctrl:hover { border-color: var(--verde); color: var(--verde); }
+    .ctrl.on { background: var(--verde); border-color: var(--verde); color: var(--azul); font-weight: 600; }
+
+    .wake {
+      font-size: 0.7rem;
+      color: var(--verde);
+      opacity: 0;
+      transition: opacity 0.3s;
+      margin-right: 0.3rem;
+    }
+    .wake.on { opacity: 0.6; }
+
+    /* Datos de ensayo */
+    .song-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.1rem;
+    }
+    .meta-chip {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.6);
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 6px;
+      padding: 0.3rem 0.7rem;
+    }
+    .meta-chip b { color: white; font-weight: 600; }
+    a.meta-chip { text-decoration: none; transition: border-color 0.2s, color 0.2s; }
+    a.meta-chip:hover { border-color: var(--verde); color: var(--verde); }
+
+    .video {
+      margin-top: 1.5rem;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .video iframe { width: 100%; height: 100%; border: 0; }
+
+    /* Navegación anterior / siguiente */
+    .song-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-top: 3.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .song-nav a {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 0.9rem 1.1rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .song-nav a:hover { border-color: rgba(195,248,140,0.3); background: rgba(255,255,255,0.07); }
+    .song-nav .lbl {
+      display: block;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 0.3rem;
+    }
+    .song-nav .ttl {
+      font-family: var(--font-head);
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+    .song-nav .next { text-align: right; grid-column: 2; }
+    .set-pos {
+      text-align: center;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.35);
+      margin-top: 0.9rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* Modo escenario */
+    body.escenario { background: #000d14; }
+    body.escenario .song-header .song-alias,
+    body.escenario .song-header .song-autor,
+    body.escenario .song-meta,
+    body.escenario .video,
+    body.escenario .divider { display: none; }
+    body.escenario .song-header { margin-bottom: 1.5rem; }
+    body.escenario .song-title { font-size: clamp(1.5rem, 5vw, 2rem); }
+    body.escenario .letra-section pre { color: #fff; line-height: 1.75; }
+    body.escenario .top-bar { margin-bottom: 1.5rem; }
+
+    @media (max-width: 480px) {
+      .wake { display: none; }
+      .top-bar { margin-bottom: 2rem; }
+      .song-nav .ttl { font-size: 0.85rem; }
     }
 
     /* Back nav */
@@ -142,7 +273,7 @@ const badges = badgeParts.map(parte => {
     /* Letra */
     .letra-section pre {
       font-family: var(--font-body);
-      font-size: 1rem;
+      font-size: var(--letra-size);
       line-height: 2;
       white-space: pre-wrap;
       color: rgba(255,255,255,0.85);
@@ -168,11 +299,21 @@ const badges = badgeParts.map(parte => {
 <body>
 
   <div id="app" style="display:none">
-    <nav class="back-nav">
-      <a href="/soneros" class="back-link">
-        <span class="back-arrow">←</span> Repertorio
-      </a>
-    </nav>
+    <div class="top-bar">
+      <nav class="back-nav">
+        <a href="/soneros" class="back-link" id="back-link">
+          <span class="back-arrow">←</span> <span id="back-label">Repertorio</span>
+        </a>
+      </nav>
+      {cancion.letra && (
+        <div class="controls">
+          <span class="wake" id="wake" title="La pantalla se mantiene encendida">● pantalla activa</span>
+          <button class="ctrl" id="font-down" type="button" aria-label="Letra más pequeña">A−</button>
+          <button class="ctrl" id="font-up" type="button" aria-label="Letra más grande">A+</button>
+          <button class="ctrl" id="stage-btn" type="button">Escenario</button>
+        </div>
+      )}
+    </div>
 
     <header class="song-header">
       <div class="rhythms">
@@ -192,6 +333,23 @@ const badges = badgeParts.map(parte => {
       {cancion.autor && (
         <p class="song-autor">{cancion.autor}</p>
       )}
+
+      {(cancion.tono || cancion.tempo || cancion.voz || cancion.grabacion) && (
+        <div class="song-meta">
+          {cancion.tono && <span class="meta-chip">Tono <b>{cancion.tono}</b></span>}
+          {cancion.tempo && <span class="meta-chip"><b>{cancion.tempo}</b> bpm</span>}
+          {cancion.voz && <span class="meta-chip">Voz <b>{cancion.voz}</b></span>}
+          {cancion.grabacion && !ytMatch && (
+            <a class="meta-chip" href={cancion.grabacion} target="_blank" rel="noopener noreferrer">▶ Grabación de referencia</a>
+          )}
+        </div>
+      )}
+
+      {ytMatch && (
+        <div class="video">
+          <iframe src={`https://www.youtube-nocookie.com/embed/${ytMatch[1]}`} title="Grabación de referencia" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      )}
     </header>
 
     <hr class="divider" />
@@ -203,9 +361,77 @@ const badges = badgeParts.map(parte => {
     ) : (
       <p class="sin-letra">Sin letra por el momento.</p>
     )}
+
+    <nav class="song-nav" id="song-nav">
+      {prev && (
+        <a class="prev" href={`/soneros/${prev.slug}`}>
+          <span class="lbl">← Anterior</span><span class="ttl">{prev.titulo}</span>
+        </a>
+      )}
+      {next && (
+        <a class="next" href={`/soneros/${next.slug}`}>
+          <span class="lbl">Siguiente →</span><span class="ttl">{next.titulo}</span>
+        </a>
+      )}
+    </nav>
+    <p class="set-pos" id="set-pos"></p>
   </div>
 
-  <script is:inline>
+  <script is:inline define:vars={{ indice, miSlug }}>
+    // ————————————————————————————————————————
+    // TAMAÑO DE LETRA + MODO ESCENARIO (se recuerdan en este navegador)
+    // ————————————————————————————————————————
+    const appEl = document.getElementById('app');
+    const leer = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } };
+    const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+
+    let tam = parseFloat(leer('cumbe-letra-size', '1')) || 1;
+    function aplicarTam() { appEl.style.setProperty('--letra-size', tam + 'rem'); }
+    aplicarTam();
+
+    const up = document.getElementById('font-up');
+    const down = document.getElementById('font-down');
+    const stage = document.getElementById('stage-btn');
+    if (up) {
+      up.addEventListener('click', () => { tam = Math.min(2.2, +(tam + 0.15).toFixed(2)); aplicarTam(); guardar('cumbe-letra-size', tam); });
+      down.addEventListener('click', () => { tam = Math.max(0.8, +(tam - 0.15).toFixed(2)); aplicarTam(); guardar('cumbe-letra-size', tam); });
+      const setStage = (on) => { document.body.classList.toggle('escenario', on); stage.classList.toggle('on', on); guardar('cumbe-escenario', on ? '1' : '0'); };
+      setStage(leer('cumbe-escenario', '0') === '1');
+      stage.addEventListener('click', () => setStage(!document.body.classList.contains('escenario')));
+    }
+
+    // ————————————————————————————————————————
+    // NAVEGACIÓN DENTRO DEL SETLIST (?set=slug1,slug2,...)
+    // ————————————————————————————————————————
+    const params = new URLSearchParams(location.search);
+    const setParam = params.get('set');
+    let prevHref = null, nextHref = null;
+    if (setParam) {
+      const lista = setParam.split(',').filter(Boolean);
+      const i = lista.indexOf(miSlug);
+      if (i >= 0) {
+        const titulo = (s) => (indice.find(c => c.slug === s) || {}).titulo || s;
+        const link = (s) => '/soneros/' + s + '?set=' + encodeURIComponent(lista.join(','));
+        const nav = document.getElementById('song-nav');
+        let html = '';
+        if (i > 0) { prevHref = link(lista[i - 1]); html += `<a class="prev" href="${prevHref}"><span class="lbl">← Anterior</span><span class="ttl">${titulo(lista[i - 1])}</span></a>`; }
+        if (i < lista.length - 1) { nextHref = link(lista[i + 1]); html += `<a class="next" href="${nextHref}"><span class="lbl">Siguiente →</span><span class="ttl">${titulo(lista[i + 1])}</span></a>`; }
+        nav.innerHTML = html;
+        document.getElementById('set-pos').textContent = `Setlist · ${i + 1} de ${lista.length}`;
+        document.getElementById('back-link').href = '/soneros/setlist?set=' + encodeURIComponent(lista.join(','));
+        document.getElementById('back-label').textContent = 'Setlist';
+      }
+    }
+    if (!prevHref) { const a = document.querySelector('#song-nav .prev'); prevHref = a && a.getAttribute('href'); }
+    if (!nextHref) { const a = document.querySelector('#song-nav .next'); nextHref = a && a.getAttribute('href'); }
+
+    // Flechas del teclado
+    document.addEventListener('keydown', (e) => {
+      if (e.target.closest('input, textarea')) return;
+      if (e.key === 'ArrowLeft' && prevHref) location.href = prevHref;
+      if (e.key === 'ArrowRight' && nextHref) location.href = nextHref;
+    });
+
     // Si no hay sesión activa, volver a /soneros para autenticarse
     if (sessionStorage.getItem('cumbe-soneros') !== '1') {
       window.location.replace('/soneros');
@@ -222,11 +448,15 @@ const badges = badgeParts.map(parte => {
       try {
         if ('wakeLock' in navigator) {
           wakeLock = await navigator.wakeLock.request('screen');
+          const w = document.getElementById('wake');
+          if (w) w.classList.add('on');
           console.log('Wake Lock activado - la pantalla no se apagará');
 
           // Cuando el wake lock se suelta (ej: cambio de pestaña)
           wakeLock.addEventListener('release', () => {
             console.log('Wake Lock liberado');
+            const w = document.getElementById('wake');
+            if (w) w.classList.remove('on');
           });
         }
       } catch (err) {
