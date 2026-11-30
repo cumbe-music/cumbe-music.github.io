@@ -47,7 +47,11 @@ p {{ font-weight:300; font-size:10.5pt; line-height:1.65; color:rgba(255,255,255
 .facts dt {{ font-size:7pt; letter-spacing:.16em; text-transform:uppercase; color:var(--naranja); font-weight:600; }}
 .facts dd {{ font-size:9.5pt; font-weight:400; margin:1mm 0 4.5mm; color:#fff; line-height:1.45; }}
 .facts dd:last-child {{ margin-bottom:0; }}
-.wide {{ margin-top:10mm; height:62mm; border-radius:4mm; background:url('file://{R}/images/band/band.jpeg') center 62%/cover; border:1px solid rgba(195,248,140,.15); }}
+.instr {{ margin-top:10mm; }}
+.instr .row {{ display:grid; grid-template-columns:repeat(3,1fr); gap:3.5mm; }}
+.instr .i {{ border:1px solid rgba(195,248,140,.18); border-left:1mm solid var(--naranja); border-radius:2.5mm; padding:3.6mm 4mm; background:rgba(255,255,255,.03); }}
+.instr .n {{ font-family:'MA'; font-weight:700; font-size:10pt; color:var(--verde); }}
+.instr .r {{ font-size:8.6pt; font-weight:300; color:rgba(255,255,255,.75); margin-top:1mm; }}
 
 /* Integrantes */
 .grid {{ display:grid; grid-template-columns:repeat(3,1fr); gap:5mm; margin:8mm 0 3mm; }}
@@ -96,12 +100,13 @@ def page_html(c):
       <div class="kit">{e(c["kit"])} {c["year"]}</div>
       <div class="eyebrow">{e(c["eyebrow"])}</div>
       <h1>CUMBÉ</h1><div class="tag">{e(c["tagline"])}</div></div></section>'''
+    instr = ''.join(f'<div class="i"><div class="n">{e(a)}</div><div class="r">{e(b)}</div></div>' for a,b in c['instr'])
     facts = ''.join(f'<dt>{e(a)}</dt><dd>{e(b)}</dd>' for a,b in c['facts'])
     bio = f'''<section class="page"><div class="eyebrow">{e(c["h_short"])}</div><h2>{e(c["h_about"])}</h2>
       <div class="short"><p>{e(c["short"])}</p></div>
       <div class="cols"><div class="long">{''.join(f"<p>{e(x)}</p>" for x in c["long"])}</div>
       <dl class="facts"><h3>{e(c["h_facts"])}</h3>{facts}</dl></div>
-      <div class="wide"></div>{foot(2)}</section>'''
+      <div class="instr"><h3>{e(c["h_instr"])}</h3><div class="row">{instr}</div></div>{foot(2)}</section>'''
     ms = ''.join(f'<div class="m"><div class="ph" style="background-image:url(\'file://{R}/images/members/{f}.jpeg\');background-position:{pos}"></div><div class="role">{e(c["roles"][i])}</div><div class="name">{e(n)}</div></div>' for i,(n,f,pos) in enumerate(members))
     evs = ''.join(f'<div class="ev"><div class="d">{e(d)}</div><div><div class="v">{e(v)}</div><div class="w">{e(w)}</div></div></div>' for v,w,d in c['past'])
     lineup = f'''<section class="page"><div class="eyebrow">CUMBÉ</div><h2>{e(c["h_lineup"])}</h2>
@@ -120,7 +125,7 @@ def page_html(c):
 
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch()
+        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome') if os.path.exists('/usr/bin/google-chrome') else await p.chromium.launch()
         pg = await b.new_page()
         for l, c in C.items():
             path = f'{OUT}/presskit-{l}.html'

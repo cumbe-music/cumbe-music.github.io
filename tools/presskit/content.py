@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 C = {}
 C['es'] = dict(
+  h_instr='Los instrumentos',
+  instr=[('Gaita hembra','Lleva la melodía'),('Gaita macho + maraca','Responde y marca el pulso'),('Tambor alegre','Repica e improvisa'),('Llamador','Sostiene el tiempo'),('Tambora','Da la base grave'),('Voces','Cantan y responden')],
   lang='es', kit='Press Kit', year='2026',
   tagline='Música de gaitas y tambores de Colombia en Berlín',
   eyebrow='Gaitas · Tambores · Montes de María',
@@ -27,6 +29,8 @@ C['es'] = dict(
   past=[('Heinrich-Böll-Stiftung','10 años del Acuerdo de Paz en Colombia','Oct 2026'),('Fête de la Musique Berlín','Ritmos Latinos · Casa de las Culturas Latinoamericana','Jun 2026'),('Spreepark Art Space','Un Llamado al Corazón · Día Internacional del Agua','Mar 2026'),('La Sur Real Film Festival','Apertura del festival de cine colombiano','Nov 2025'),('MaHalla Berlín','SWEAT · ritual de música y danza','Ago 2025')],
 )
 C['en'] = dict(
+  h_instr='The instruments',
+  instr=[('Gaita hembra','Carries the melody'),('Gaita macho + maraca','Answers and keeps the pulse'),('Tambor alegre','Improvises and drives'),('Llamador','Holds the time'),('Tambora','Lays the low groove'),('Voices','Call and response')],
   lang='en', kit='Press Kit', year='2026',
   tagline='Colombian gaitas and drums music in Berlin',
   eyebrow='Gaitas · Drums · Montes de María',
@@ -53,6 +57,8 @@ C['en'] = dict(
   past=[('Heinrich-Böll-Stiftung','10 Years of the Colombian Peace Agreement','Oct 2026'),('Fête de la Musique Berlin','Ritmos Latinos · Casa de las Culturas Latinoamericana','Jun 2026'),('Spreepark Art Space','Un Llamado al Corazón · World Water Day','Mar 2026'),('La Sur Real Film Festival','Opening of the Colombian film festival','Nov 2025'),('MaHalla Berlin','SWEAT · music and dance ritual','Aug 2025')],
 )
 C['de'] = dict(
+  h_instr='Die Instrumente',
+  instr=[('Gaita hembra','Trägt die Melodie'),('Gaita macho + Maraca','Antwortet und hält den Puls'),('Tambor alegre','Improvisiert und treibt an'),('Llamador','Hält das Tempo'),('Tambora','Legt das tiefe Fundament'),('Stimmen','Ruf und Antwort')],
   lang='de', kit='Pressemappe', year='2026',
   tagline='Kolumbianische Gaitas- und Trommelmusik in Berlin',
   eyebrow='Gaitas · Trommeln · Montes de María',
