@@ -76,7 +76,9 @@ When you have a new event to add:
 
 ### After an Event Has Passed
 
-1. **Archive the event** (optional): Move past event details to the "Past Events" section if desired
+1. **Archive the event** (optional): Move past event details to the "Past Events" section if desired.
+   Past events live in the `events` array at the top of `src/components/Events.astro` (key, ISO date, `.webp` image, optional url);
+   texts go in `events.eventN` in the three i18n files. The newest event is shown as the large featured card automatically.
 2. **Switch to Coming Soon mode**: Set `const hasUpcomingEvents = false;` in `NextGigs.astro`
 3. Or **add the next event** following the steps above
 

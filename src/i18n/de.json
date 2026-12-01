@@ -120,7 +120,9 @@
       "date": "22. März 2026",
       "location": "Berlin Plänterwald • Spreepark Art Space"
     },
-    "eyebrow": "Live"
+    "eyebrow": "Live",
+    "viewEvent": "Zum Event",
+    "featured": "Zuletzt"
   },
   "contact": {
     "title": "Kontakt",
