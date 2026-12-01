@@ -94,7 +94,7 @@ After March 22, 2026:
 
 ## Fonts
 
-Fonts are self-hosted in `public/fonts/` (loaded via `/fonts/fonts.css`). Do not link Google Fonts directly: loading them from Google's servers without consent is a GDPR issue in Germany.
+Fonts (Montserrat Alternates for headings, Outfit for body text) are self-hosted in `public/fonts/` (loaded via `/fonts/fonts.css`). Do not link Google Fonts directly: loading them from Google's servers without consent is a GDPR issue in Germany.
 
 ## Translation Files Structure
 

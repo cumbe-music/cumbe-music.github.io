@@ -12,9 +12,9 @@ e = html.escape
 CSS = f"""
 @font-face {{ font-family:'MA'; font-weight:700; src:url('file://{R}/fonts/montserrat-alternates-latin-700-normal.woff2'); }}
 @font-face {{ font-family:'MA'; font-weight:900; src:url('file://{R}/fonts/montserrat-alternates-latin-900-normal.woff2'); }}
-@font-face {{ font-family:'In'; font-weight:300; src:url('file://{R}/fonts/inter-latin-300-normal.woff2'); }}
-@font-face {{ font-family:'In'; font-weight:400; src:url('file://{R}/fonts/inter-latin-400-normal.woff2'); }}
-@font-face {{ font-family:'In'; font-weight:600; src:url('file://{R}/fonts/inter-latin-600-normal.woff2'); }}
+@font-face {{ font-family:'In'; font-weight:300; src:url('file://{R}/fonts/outfit-latin-300-normal.woff2'); }}
+@font-face {{ font-family:'In'; font-weight:400; src:url('file://{R}/fonts/outfit-latin-400-normal.woff2'); }}
+@font-face {{ font-family:'In'; font-weight:600; src:url('file://{R}/fonts/outfit-latin-600-normal.woff2'); }}
 @page {{ size:A4; margin:0; }}
 * {{ box-sizing:border-box; margin:0; padding:0; }}
 :root {{ --verde:#C3F88C; --azul:#002D42; --dark:#001a28; --naranja:#D96518; }}
