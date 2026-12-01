@@ -27,7 +27,7 @@ const members = [
       {members.map(member => (
         <div class="member-card">
           {member.image && (
-            <div class="member-image-wrapper">
+            <div class="member-image-wrapper tone">
               <img class="member-image" src={member.image} alt={`${member.name} – ${t(`members.${member.key}.instrument`)}`} loading="lazy" decoding="async" width="420" height="560" style={`object-position: ${member.imagePos}`} />
             </div>
           )}

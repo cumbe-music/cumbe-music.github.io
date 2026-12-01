@@ -127,6 +127,35 @@ const jsonLd = {
 
     html { scroll-padding-top: 64px; }
 
+    /* Tono de imágenes: las integra con el azul del sitio. Color original al pasar el mouse. */
+    .tone {
+      position: relative;
+      isolation: isolate;
+    }
+    .tone img {
+      filter: saturate(0.82) brightness(0.93) contrast(0.96);
+      transition: filter 0.5s ease, transform 0.5s ease;
+    }
+    .tone::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(0, 45, 66, 0.06) 0%, rgba(0, 26, 40, 0.24) 100%),
+        rgba(0, 45, 66, 0.08);
+      mix-blend-mode: multiply;
+      box-shadow: inset 0 0 36px rgba(0, 26, 40, 0.3);
+      transition: opacity 0.5s ease;
+    }
+    .tone:hover img,
+    a:hover .tone img,
+    .member-card:hover .tone img { filter: none; }
+    .tone:hover::after,
+    a:hover .tone::after,
+    .member-card:hover .tone::after { opacity: 0; }
+
     .section-eyebrow {
       display: block;
       text-align: center;

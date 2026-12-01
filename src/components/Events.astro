@@ -45,7 +45,7 @@ const linkProps = (e: { url?: string }) => (e.url ? { href: e.url, target: '_bla
         const El = Tag(e);
         return (
           <El class:list={['card', { 'is-link': e.url }]} {...linkProps(e)}>
-            <div class="poster" style={`--img:url('/images/events/${e.image}')`}>
+            <div class="poster tone" style={`--img:url('/images/events/${e.image}')`}>
               <img src={`/images/events/${e.image}`} alt={t(`events.${e.key}.name`)} loading="lazy" decoding="async" />
             </div>
             <div class="card-body">

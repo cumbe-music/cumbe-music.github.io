@@ -25,7 +25,7 @@ const instrumentos = t('about.instr') as unknown as { name: string; role: string
           </a>
         </div>
       </div>
-      <div class="about-image">
+      <div class="about-image tone">
         <img
           src="/images/band/band.webp"
           alt={t('about.photoAlt')}
@@ -93,7 +93,11 @@ const instrumentos = t('about.instr') as unknown as { name: string; role: string
 
   .about-image {
     position: relative;
+    border-radius: 20px;
+    transition: transform 0.3s ease;
   }
+
+  .about-image:hover { transform: translateY(-5px); }
 
   .band-photo {
     width: 100%;
@@ -103,14 +107,12 @@ const instrumentos = t('about.instr') as unknown as { name: string; role: string
     border-radius: 20px;
     border: 1px solid rgba(195, 248, 140, 0.2);
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(195, 248, 140, 0.05);
-    filter: brightness(0.95);
-    transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+    display: block;
+    transition: box-shadow 0.3s ease, filter 0.5s ease;
   }
 
-  .band-photo:hover {
-    transform: translateY(-5px);
+  .about-image:hover .band-photo {
     box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4), 0 0 40px rgba(195, 248, 140, 0.15);
-    filter: brightness(1);
   }
 
   .instruments {
