@@ -1,5 +1,5 @@
 ---
-import { useTranslations } from '../i18n/utils';
+import { useTranslations, languages } from '../i18n/utils';
 import type { Language } from '../i18n/utils';
 
 interface Props {
@@ -10,224 +10,374 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 
 const navItems = [
-  { id: 'hero', label: t('nav.home') },
   { id: 'about', label: t('nav.about') },
   { id: 'members', label: t('nav.members') },
-  { id: 'next-gigs', label: t('nav.nextGigs') },
-  { id: 'events', label: t('nav.events') },
+  { id: 'next-gigs', label: t('nav.live'), also: ['events'] },
   { id: 'contact', label: t('nav.contact') },
 ];
+
+const langHref = (l: string) => (l === 'en' ? '/' : `/${l}/`);
 ---
 
-<nav class="nav-menu" id="nav-menu">
-  <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
-    <span class="hamburger"></span>
-  </button>
-  <a href="#hero" class="nav-brand" aria-label="CUMBÉ">CUMBÉ</a>
-  <div class="nav-links" id="nav-links">
-    {navItems.map(item => (
-      <a href={`#${item.id}`} class="nav-link" data-section={item.id}>
-        {item.label}
+<header class="site-header" id="site-header">
+  <div class="header-inner">
+    <a href="#hero" class="brand" aria-label="CUMBÉ">CUMBÉ</a>
+
+    <nav class="desktop-nav" aria-label="Main">
+      {navItems.map(item => (
+        <a href={`#${item.id}`} class="nav-link" data-section={item.id} data-also={(item.also || []).join(' ')}>{item.label}</a>
+      ))}
+    </nav>
+
+    <div class="header-actions">
+      <div class="lang" aria-label="Language">
+        {Object.keys(languages).map(l => (
+          <a href={langHref(l)} class:list={['lang-link', { active: l === lang }]} hreflang={l} lang={l}>{l.toUpperCase()}</a>
+        ))}
+      </div>
+      <a href="#contact" class="cta">{t('nav.booking')}</a>
+      <button class="menu-toggle" id="menu-toggle" aria-label={t('nav.menu')} aria-expanded="false" aria-controls="mobile-menu">
+        <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <nav class="mobile-links" aria-label="Mobile">
+    {navItems.map((item, i) => (
+      <a href={`#${item.id}`} class="mobile-link" style={`--i:${i}`}>
+        <span class="num">0{i + 1}</span>{item.label}
       </a>
     ))}
+  </nav>
+  <div class="mobile-bottom">
+    <a href="#contact" class="cta cta-big">{t('nav.booking')}</a>
+    <div class="mobile-meta">
+      <div class="lang">
+        {Object.keys(languages).map(l => (
+          <a href={langHref(l)} class:list={['lang-link', { active: l === lang }]} hreflang={l} lang={l}>{l.toUpperCase()}</a>
+        ))}
+      </div>
+      <a href="https://instagram.com/cumbe_music" target="_blank" rel="noopener noreferrer" class="ig">@cumbe_music</a>
+    </div>
   </div>
-</nav>
+</div>
 
 <script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const sections = ['hero', 'about', 'members', 'next-gigs', 'events', 'contact'];
-    const navLinks = document.querySelectorAll('.nav-link');
-    const menuToggle = document.getElementById('menu-toggle');
-    const navLinksContainer = document.getElementById('nav-links');
-    const navMenu = document.getElementById('nav-menu');
+  const header = document.getElementById('site-header');
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
 
-    // Toggle menu on mobile
-    menuToggle?.addEventListener('click', () => {
-      navMenu?.classList.toggle('open');
+  function setOpen(open: boolean) {
+    document.body.classList.toggle('menu-open', open);
+    toggle?.setAttribute('aria-expanded', String(open));
+    menu?.setAttribute('aria-hidden', String(!open));
+  }
+
+  toggle?.addEventListener('click', () => setOpen(!document.body.classList.contains('menu-open')));
+  menu?.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+
+  // Fondo sólido al hacer scroll
+  const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 40);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Enlace activo según la sección visible
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.desktop-nav .nav-link'));
+  const ids = ['hero', 'about', 'members', 'next-gigs', 'events', 'contact'];
+  function updateActive() {
+    const y = window.scrollY + window.innerHeight / 3;
+    let current = 'hero';
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.offsetTop <= y) current = id;
     });
-
-    // Close menu when clicking a link
-    navLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        navMenu?.classList.remove('open');
-      });
+    links.forEach(l => {
+      const match = l.dataset.section === current || (l.dataset.also || '').split(' ').includes(current);
+      l.classList.toggle('active', match);
     });
-
-    // Close menu when clicking outside
-    document.addEventListener('click', (e) => {
-      if (navMenu && !navMenu.contains(e.target as Node)) {
-        navMenu.classList.remove('open');
-      }
-    });
-
-    function updateActiveLink() {
-      const scrollPosition = window.scrollY + window.innerHeight / 3;
-
-      let currentSection = 'hero';
-
-      sections.forEach(sectionId => {
-        const section = document.getElementById(sectionId);
-        if (section && section.offsetTop <= scrollPosition) {
-          currentSection = sectionId;
-        }
-      });
-
-      navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('data-section') === currentSection) {
-          link.classList.add('active');
-        }
-      });
-    }
-
-    window.addEventListener('scroll', updateActiveLink);
-    updateActiveLink();
-  });
+  }
+  window.addEventListener('scroll', updateActive, { passive: true });
+  updateActive();
 </script>
 
 <style>
-  .nav-menu {
+  .site-header {
     position: fixed;
-    top: 2rem;
-    left: 2rem;
+    inset: 0 0 auto 0;
     z-index: 1000;
-    display: flex;
-    gap: 0.5rem;
-    background-color: rgba(0, 45, 66, 0.9);
-    padding: 0.5rem;
-    border-radius: 50px;
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(195, 248, 140, 0.2);
+    transition: background-color 0.35s ease, border-color 0.35s ease, backdrop-filter 0.35s ease;
+    border-bottom: 1px solid transparent;
   }
 
-  .nav-links {
-    display: flex;
-    gap: 0.5rem;
+  .site-header.scrolled,
+  :global(body.menu-open) .site-header {
+    background-color: rgba(0, 26, 40, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom-color: rgba(195, 248, 140, 0.1);
   }
 
-  .nav-brand {
-    font-family: 'Montserrat Alternates', sans-serif;
-    font-weight: 900;
-    font-size: 0.95rem;
-    letter-spacing: 0.15em;
-    color: var(--verde);
-    text-decoration: none;
-    padding: 0.5rem 0.9rem 0.5rem 1rem;
-    margin-right: 0.25rem;
-    border-right: 1px solid rgba(195, 248, 140, 0.2);
+  .header-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    height: 76px;
+    padding: 0 2rem;
     display: flex;
     align-items: center;
+    gap: 2rem;
+    transition: height 0.35s ease;
+  }
+
+  .site-header.scrolled .header-inner { height: 64px; }
+
+  .brand {
+    font-family: 'Montserrat Alternates', sans-serif;
+    font-weight: 900;
+    font-size: 1.35rem;
+    letter-spacing: 0.08em;
+    color: var(--verde);
+    text-decoration: none;
+    margin-right: auto;
+  }
+
+  .desktop-nav {
+    display: flex;
+    gap: 0.25rem;
   }
 
   .nav-link {
-    background-color: transparent;
-    color: var(--blanco);
-    border: none;
-    padding: 0.5rem 1rem;
-    cursor: pointer;
-    border-radius: 50px;
-    font-weight: 600;
-    transition: all 0.3s ease;
-    font-size: 0.9rem;
-    text-decoration: none;
-    display: inline-block;
-  }
-
-  .nav-link:hover {
-    background-color: rgba(195, 248, 140, 0.1);
-    color: var(--verde);
-  }
-
-  .nav-link.active {
-    background-color: var(--verde);
-    color: var(--azul);
-  }
-
-  .menu-toggle {
-    display: none;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    padding: 0.5rem;
-    z-index: 1001;
-  }
-
-  .hamburger {
-    display: block;
-    width: 25px;
-    height: 2px;
-    background-color: var(--verde);
     position: relative;
-    transition: all 0.3s ease;
+    color: rgba(255, 255, 255, 0.82);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.6rem 0.9rem;
+    transition: color 0.25s ease;
   }
 
-  .hamburger::before,
-  .hamburger::after {
+  .nav-link::after {
     content: '';
     position: absolute;
-    width: 25px;
+    left: 0.9rem;
+    right: 0.9rem;
+    bottom: 0.25rem;
     height: 2px;
-    background-color: var(--verde);
-    transition: all 0.3s ease;
+    border-radius: 2px;
+    background: var(--naranja);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
   }
 
-  .hamburger::before {
-    top: -8px;
+  .nav-link:hover,
+  .nav-link.active { color: var(--verde); }
+  .nav-link:hover::after,
+  .nav-link.active::after { transform: scaleX(1); }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
   }
 
-  .hamburger::after {
-    bottom: -8px;
+  .lang {
+    display: flex;
+    gap: 0.15rem;
   }
 
-  .nav-menu.open .hamburger {
-    background-color: transparent;
+  .lang-link {
+    color: rgba(255, 255, 255, 0.5);
+    text-decoration: none;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    padding: 0.35rem 0.45rem;
+    border-radius: 6px;
+    transition: color 0.2s ease;
   }
 
-  .nav-menu.open .hamburger::before {
-    transform: rotate(45deg);
-    top: 0;
+  .lang-link:hover { color: var(--verde); }
+  .lang-link.active { color: var(--blanco); }
+
+  .lang-link + .lang-link::before {
+    content: '';
   }
 
-  .nav-menu.open .hamburger::after {
-    transform: rotate(-45deg);
-    bottom: 0;
+  .cta {
+    background: var(--verde);
+    color: var(--azul);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.7rem 1.3rem;
+    border-radius: 999px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    white-space: nowrap;
   }
 
-  @media (max-width: 768px) {
-    .nav-menu {
-      top: 1rem;
-      left: 1rem;
-      flex-direction: column;
-      padding: 0.5rem;
-      gap: 0;
+  .cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(195, 248, 140, 0.25);
+  }
+
+  /* Botón de menú (móvil) */
+  .menu-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(195, 248, 140, 0.35);
+    background: rgba(0, 26, 40, 0.55);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .bars {
+    position: relative;
+    width: 18px;
+    height: 12px;
+    display: block;
+  }
+
+  .bars span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--verde);
+    transition: transform 0.3s ease, opacity 0.2s ease, top 0.3s ease;
+  }
+
+  .bars span:nth-child(1) { top: 0; }
+  .bars span:nth-child(2) { top: 5px; }
+  .bars span:nth-child(3) { top: 10px; }
+
+  :global(body.menu-open) .bars span:nth-child(1) { top: 5px; transform: rotate(45deg); }
+  :global(body.menu-open) .bars span:nth-child(2) { opacity: 0; }
+  :global(body.menu-open) .bars span:nth-child(3) { top: 5px; transform: rotate(-45deg); }
+
+  /* Menú a pantalla completa (móvil) */
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background:
+      radial-gradient(circle at 85% 10%, rgba(195, 248, 140, 0.08), transparent 45%),
+      radial-gradient(circle at 10% 90%, rgba(217, 101, 24, 0.1), transparent 45%),
+      var(--azul-dark, #001a28);
+    padding: 96px 1.75rem 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+
+  :global(body.menu-open) .mobile-menu {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  :global(body.menu-open) { overflow: hidden; }
+
+  .mobile-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-top: 1.5rem;
+  }
+
+  .mobile-link {
+    font-family: 'Montserrat Alternates', sans-serif;
+    font-weight: 700;
+    font-size: 2.1rem;
+    color: var(--blanco);
+    text-decoration: none;
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.45rem 0;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.4s ease, transform 0.4s ease, color 0.2s ease;
+    transition-delay: calc(var(--i) * 60ms);
+  }
+
+  :global(body.menu-open) .mobile-link {
+    opacity: 1;
+    transform: none;
+  }
+
+  .mobile-link:active,
+  .mobile-link:hover { color: var(--verde); }
+
+  .mobile-link .num {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--naranja);
+  }
+
+  .mobile-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .cta-big {
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.9rem;
+  }
+
+  .mobile-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(195, 248, 140, 0.12);
+  }
+
+  .mobile-meta .lang-link { font-size: 0.85rem; padding: 0.4rem 0.6rem; }
+
+  .ig {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 900px) {
+    .desktop-nav,
+    .header-actions > .lang,
+    .header-actions > .cta { display: none; }
+
+    .menu-toggle { display: inline-flex; }
+
+    .header-inner {
+      height: 68px;
+      padding: 0 1.25rem;
     }
 
-    .menu-toggle {
-      display: block;
-    }
+    .site-header.scrolled .header-inner { height: 60px; }
 
-    .nav-brand {
-      display: none;
-    }
+    .brand { font-size: 1.15rem; }
+  }
 
-    .nav-links {
-      display: none;
-      flex-direction: column;
-      gap: 0.5rem;
-      margin-top: 0.5rem;
-      padding-top: 0.5rem;
-      border-top: 1px solid rgba(195, 248, 140, 0.2);
-    }
-
-    .nav-menu.open .nav-links {
-      display: flex;
-    }
-
-    .nav-link {
-      padding: 0.6rem 1rem;
-      font-size: 0.85rem;
-      width: 100%;
-      text-align: left;
-    }
+  @media (min-width: 901px) {
+    .mobile-menu { display: none; }
   }
 </style>

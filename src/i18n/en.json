@@ -5,7 +5,11 @@
     "members": "Members",
     "nextGigs": "Next Gigs",
     "events": "Past Events",
-    "contact": "Contact"
+    "contact": "Contact",
+    "live": "Live",
+    "booking": "Booking",
+    "menu": "Menu",
+    "close": "Close"
   },
   "hero": {
     "tagline": "Colombian gaitas and drums music in Berlin",

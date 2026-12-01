@@ -5,7 +5,11 @@
     "members": "Integrantes",
     "nextGigs": "Próximas",
     "events": "Pasadas",
-    "contact": "Contacto"
+    "contact": "Contacto",
+    "live": "En vivo",
+    "booking": "Booking",
+    "menu": "Menú",
+    "close": "Cerrar"
   },
   "hero": {
     "tagline": "Música de gaitas y tambores de Colombia en Berlín",

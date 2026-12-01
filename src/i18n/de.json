@@ -5,7 +5,11 @@
     "members": "Mitglieder",
     "nextGigs": "Nächste",
     "events": "Vergangene",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "live": "Live",
+    "booking": "Booking",
+    "menu": "Menü",
+    "close": "Schließen"
   },
   "hero": {
     "tagline": "Kolumbianische Gaitas- und Trommelmusik in Berlin",
