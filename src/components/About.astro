@@ -19,6 +19,7 @@ const instrumentos = t('about.instr') as unknown as { name: string; role: string
       <div class="about-text">
         <p>{t('about.p1')}</p>
         <p>{t('about.p2')}</p>
+        <p>{t('about.p3')}</p>
         <div class="social-links">
           <a href="https://instagram.com/cumbe_music" target="_blank" class="social-btn">
             <span>@cumbe_music</span>
@@ -48,6 +49,10 @@ const instrumentos = t('about.instr') as unknown as { name: string; role: string
           </li>
         ))}
       </ul>
+      <div class="gaita-note">
+        <h3 class="instruments-title">{t('about.gaitaTitle')}</h3>
+        <p>{t('about.gaitaText')}</p>
+      </div>
     </div>
   </div>
 </section>
@@ -117,6 +122,21 @@ const instrumentos = t('about.instr') as unknown as { name: string; role: string
 
   .instruments {
     margin-top: 5rem;
+  }
+
+  .gaita-note {
+    max-width: 680px;
+    margin: 3.5rem auto 0;
+    text-align: center;
+  }
+
+  .gaita-note .instruments-title { margin-bottom: 0.75rem; }
+
+  .gaita-note p {
+    font-weight: 300;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.85);
   }
 
   .instruments-title {

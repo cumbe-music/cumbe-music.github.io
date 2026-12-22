@@ -98,6 +98,13 @@ After March 22, 2026:
 
 Fonts (Montserrat Alternates for headings, Outfit for body text) are self-hosted in `public/fonts/` (loaded via `/fonts/fonts.css`). Do not link Google Fonts directly: loading them from Google's servers without consent is a GDPR issue in Germany.
 
+## SEO
+
+- Page titles and descriptions: `meta.title` (max ~60 characters) and `meta.description` (max ~155) in the three i18n files.
+- Structured data for Google (band, members, genres): `jsonLd` in `src/layouts/BaseLayout.astro`. Members come from `src/data/members.ts`.
+- Booking section texts: `booking` in the i18n files. Keep the facts in line with the press kit.
+- When adding a public page, also add it to `public/sitemap.xml`.
+
 ## Translation Files Structure
 
 All text content is managed through JSON files in `src/i18n/`:

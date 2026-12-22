@@ -1,14 +1,17 @@
 ---
+import { members } from '../data/members';
 import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import type { Language } from '../i18n/utils';
 
 interface Props {
   title: string;
+  description?: string;
+  lang?: Language;
 }
 
-const { title } = Astro.props;
-const lang = getLangFromUrl(Astro.url);
+const { title, lang = getLangFromUrl(Astro.url) } = Astro.props;
 const t = useTranslations(lang);
-const description = t('meta.description');
+const description = Astro.props.description ?? t('meta.description');
 
 const SITE = 'https://cumbe-music.github.io';
 const paths = { en: '/', es: '/es/', de: '/de/' };
@@ -17,17 +20,42 @@ const canonical = isHome ? SITE + paths[lang] : SITE + Astro.url.pathname;
 const ogImage = SITE + '/images/og-cumbe.jpg';
 const ogLocale = { es: 'es_CO', en: 'en_US', de: 'de_DE' }[lang];
 
+// Datos estructurados: solo en la portada de cada idioma
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'MusicGroup',
-  name: 'CUMBÉ',
-  url: SITE,
-  image: ogImage,
-  description,
-  genre: ['Gaita', 'Cumbia', 'Música tradicional colombiana'],
-  foundingLocation: { '@type': 'Place', name: 'Berlin, Germany' },
-  email: 'cumbe.berlin@proton.me',
-  sameAs: ['https://instagram.com/cumbe_music'],
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': SITE + '/#website',
+      name: 'CUMBÉ',
+      alternateName: ['Cumbé Berlin', 'cumbe-music.github.io'],
+      url: SITE + '/',
+      inLanguage: ['en', 'es', 'de'],
+      publisher: { '@id': SITE + '/#band' },
+    },
+    {
+      '@type': 'MusicGroup',
+      '@id': SITE + '/#band',
+      name: 'CUMBÉ',
+      alternateName: ['Cumbé', 'Cumbe', 'Cumbé Berlin'],
+      url: SITE + '/',
+      logo: SITE + '/favicon.svg',
+      image: [ogImage, SITE + '/images/band/band.webp'],
+      description,
+      genre: ['Gaita', 'Cumbia', 'Porro', 'Puya', 'Bullerengue', 'Música tradicional colombiana'],
+      foundingDate: '2025',
+      foundingLocation: { '@type': 'City', name: 'Berlin', address: { '@type': 'PostalAddress', addressLocality: 'Berlin', addressCountry: 'DE' } },
+      member: members.map(m => ({ '@type': 'Person', name: m.name })),
+      email: 'cumbe.berlin@proton.me',
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'booking',
+        email: 'cumbe.berlin@proton.me',
+        availableLanguage: ['es', 'en', 'de'],
+      },
+      sameAs: ['https://www.instagram.com/cumbe_music/'],
+    },
+  ],
 };
 ---
 
@@ -57,13 +85,13 @@ const jsonLd = {
   <meta property="og:image" content={ogImage}>
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="CUMBÉ">
+  <meta property="og:image:alt" content={t('about.photoAlt')}>
   <meta property="og:locale" content={ogLocale}>
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content={title}>
   <meta name="twitter:description" content={description}>
   <meta name="twitter:image" content={ogImage}>
-  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  {isHome && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=6">
   <link rel="preload" href="/fonts/montserrat-alternates-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/outfit-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>

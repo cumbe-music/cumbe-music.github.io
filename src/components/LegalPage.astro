@@ -5,10 +5,11 @@ import Footer from './Footer.astro';
 
 interface Props {
   title: string;
+  description: string;
 }
-const { title } = Astro.props;
+const { title, description } = Astro.props;
 ---
-<BaseLayout title={`${title} · CUMBÉ`}>
+<BaseLayout title={`${title} · CUMBÉ`} description={description} lang="de">
   <main class="legal">
     <a href="/de/" class="legal-back">← CUMBÉ</a>
     <h1>{title}</h1>

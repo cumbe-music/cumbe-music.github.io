@@ -7,20 +7,26 @@ import About from '../components/About.astro';
 import Members from '../components/Members.astro';
 import NextGigs from '../components/NextGigs.astro';
 import Events from '../components/Events.astro';
+import Booking from '../components/Booking.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
+import { useTranslations } from '../i18n/utils';
 
 const lang = 'en';
+const t = useTranslations(lang);
 ---
 
-<BaseLayout title="CUMBÉ - Traditional Colombian Music in Berlin">
+<BaseLayout title={t('meta.title')}>
   <NavMenu lang={lang} />
   <KeyboardNavigation />
-  <Hero lang={lang} />
-  <About lang={lang} />
-  <Members lang={lang} />
-  <NextGigs lang={lang} />
-  <Events lang={lang} />
-  <Contact lang={lang} />
+  <main>
+    <Hero lang={lang} />
+    <About lang={lang} />
+    <Members lang={lang} />
+    <NextGigs lang={lang} />
+    <Events lang={lang} />
+    <Booking lang={lang} />
+    <Contact lang={lang} />
+  </main>
   <Footer lang={lang} />
 </BaseLayout>
