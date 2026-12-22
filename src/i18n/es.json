@@ -24,7 +24,7 @@
     "p2": "Gaita macho, gaita hembra, tambores y maracas en su formato tradicional campesino, con apertura a nuevos diálogos musicales.",
     "addPhoto": "Foto del grupo",
     "eyebrow": "La banda",
-    "photoAlt": "Los seis integrantes de CUMBÉ con sus gaitas",
+    "photoAlt": "CUMBÉ, banda colombiana de Berlín: sus seis integrantes con las gaitas",
     "instrTitle": "Los instrumentos",
     "instr": [
       {
@@ -51,7 +51,10 @@
         "name": "Voces",
         "role": "Cantan y responden"
       }
-    ]
+    ],
+    "p3": "Nuestro repertorio recorre gaitas, cumbias, porros, puyas, merengues y bullerengues del Caribe colombiano. En vivo, CUMBÉ convierte el escenario en una rueda de cumbiamba que invita al público a bailar.",
+    "gaitaTitle": "¿Qué es la gaita colombiana?",
+    "gaitaText": "La gaita colombiana es una flauta de origen indígena hecha de cardón, con una cabeza de cera de abejas y carbón y una boquilla de pluma. No es la gaita de fuelle escocesa o gallega, aunque comparten el nombre."
   },
   "members": {
     "title": "Integrantes",
@@ -136,6 +139,31 @@
     "presskit": "Press kit"
   },
   "meta": {
-    "description": "CUMBÉ es un grupo de gaitas y tambores de los Montes de María en Berlín. Música tradicional colombiana en vivo para festivales, conciertos y eventos."
+    "title": "CUMBÉ | Banda colombiana en Berlín: gaitas y cumbia",
+    "description": "Contrata a CUMBÉ, banda colombiana en Berlín. Seis músicos con gaitas, cumbia, porro y bullerengue en vivo para festivales, conciertos y eventos privados."
+  },
+  "booking": {
+    "eyebrow": "Música en vivo para eventos",
+    "title": "Contrata una banda colombiana en Berlín",
+    "lead": "CUMBÉ toca música tradicional colombiana en vivo en festivales, conciertos, eventos culturales y celebraciones privadas.",
+    "facts": [
+      {
+        "name": "Formación",
+        "text": "Seis músicos: 2 gaitas, 3 tambores y voces"
+      },
+      {
+        "name": "Duración",
+        "text": "Aprox. 60 minutos"
+      },
+      {
+        "name": "Escenario",
+        "text": "Desde 4 × 3 m. En espacios pequeños podemos tocar en acústico"
+      },
+      {
+        "name": "Sonido",
+        "text": "7 canales de entrada. Llevamos nuestros instrumentos"
+      }
+    ],
+    "cta": "Consultar una fecha"
   }
 }

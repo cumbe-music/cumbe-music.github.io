@@ -24,7 +24,7 @@
     "p2": "Gaita macho, gaita hembra, Trommeln und Maracas im traditionellen ländlichen Format, offen für neue musikalische Dialoge.",
     "addPhoto": "Bandfoto",
     "eyebrow": "Die Band",
-    "photoAlt": "Die sechs Mitglieder von CUMBÉ mit ihren Gaitas",
+    "photoAlt": "CUMBÉ, kolumbianische Band aus Berlin: die sechs Mitglieder mit ihren Gaitas",
     "instrTitle": "Die Instrumente",
     "instr": [
       {
@@ -51,7 +51,10 @@
         "name": "Stimmen",
         "role": "Ruf und Antwort"
       }
-    ]
+    ],
+    "p3": "Unser Repertoire reicht von Gaitas und Cumbias über Porros und Puyas bis zu Merengues und Bullerengues von der kolumbianischen Karibikküste. Live verwandelt CUMBÉ die Bühne in eine Cumbiamba-Runde, die das Publikum zum Tanzen einlädt.",
+    "gaitaTitle": "Was ist eine Gaita?",
+    "gaitaText": "Die kolumbianische Gaita ist eine Flöte indigenen Ursprungs aus Kaktusholz, mit einem Kopf aus Bienenwachs und Holzkohle und einem Mundstück aus einem Federkiel. Sie ist kein Dudelsack, auch wenn beide auf Spanisch „gaita“ heißen."
   },
   "members": {
     "title": "Mitglieder",
@@ -136,6 +139,31 @@
     "presskit": "Pressemappe"
   },
   "meta": {
-    "description": "CUMBÉ ist ein Berliner Ensemble für kolumbianische Gaitas und Trommeln aus den Montes de María. Traditionelle kolumbianische Livemusik für Festivals, Konzerte und Events."
+    "title": "CUMBÉ | Kolumbianische Live-Band in Berlin: Gaita & Cumbia",
+    "description": "CUMBÉ buchen: kolumbianische Live-Band aus Berlin. Sechs Musiker*innen spielen Gaita, Cumbia und Bullerengue für Festivals, Konzerte und private Feiern."
+  },
+  "booking": {
+    "eyebrow": "Live-Musik für Events",
+    "title": "Kolumbianische Band in Berlin buchen",
+    "lead": "CUMBÉ spielt traditionelle kolumbianische Musik live auf Festivals, Konzerten, Kulturveranstaltungen und privaten Feiern.",
+    "facts": [
+      {
+        "name": "Besetzung",
+        "text": "Sechs Musiker*innen: 2 Gaitas, 3 Trommeln und Gesang"
+      },
+      {
+        "name": "Showlänge",
+        "text": "Ca. 60 Minuten"
+      },
+      {
+        "name": "Bühne",
+        "text": "Ab 4 × 3 m. In kleinen Räumen spielen wir auch akustisch"
+      },
+      {
+        "name": "Technik",
+        "text": "7 Eingangskanäle. Unsere Instrumente bringen wir mit"
+      }
+    ],
+    "cta": "Termin anfragen"
   }
 }

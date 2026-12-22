@@ -14,8 +14,10 @@ const t = useTranslations(lang);
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="hero-content">
     <p class="eyebrow">{t('hero.eyebrow')}</p>
-    <h1 class="brand-name">CUMBÉ</h1>
-    <p class="tagline">{t('hero.tagline')}</p>
+    <h1 class="hero-title">
+      <span class="brand-name">CUMBÉ</span>
+      <span class="tagline">{t('hero.tagline')}</span>
+    </h1>
     <div class="ctas">
       <a href="#contact" class="cta cta-primary">{t('hero.ctaBook')}</a>
       <a href="#about" class="cta cta-ghost">{t('hero.ctaAbout')}</a>
@@ -159,6 +161,14 @@ const t = useTranslations(lang);
     animation: fadeInUp 1s ease-out;
     opacity: 0.9;
   }
+
+  .hero-title {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+
+  .brand-name,
+  .tagline { display: block; }
 
   .brand-name {
     font-family: 'Montserrat Alternates', sans-serif;

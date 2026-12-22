@@ -24,7 +24,7 @@
     "p2": "Gaita macho, gaita hembra, drums and maracas in their traditional rural format, open to new musical dialogues.",
     "addPhoto": "Band photo",
     "eyebrow": "The band",
-    "photoAlt": "The six members of CUMBÉ with their gaitas",
+    "photoAlt": "CUMBÉ, Colombian band from Berlin: its six members with their gaitas",
     "instrTitle": "The instruments",
     "instr": [
       {
@@ -51,7 +51,10 @@
         "name": "Voices",
         "role": "Call and response"
       }
-    ]
+    ],
+    "p3": "Our repertoire spans gaitas, cumbias, porros, puyas, merengues and bullerengues from Colombia’s Caribbean coast. Live, CUMBÉ turns the stage into a cumbiamba circle that invites the audience to dance.",
+    "gaitaTitle": "What is a gaita?",
+    "gaitaText": "The Colombian gaita is a flute of Indigenous origin made from cactus, with a head of beeswax and charcoal and a feather-quill mouthpiece. It is not a bagpipe, although the two share a name in Spanish."
   },
   "members": {
     "title": "Members",
@@ -136,6 +139,31 @@
     "presskit": "Press kit"
   },
   "meta": {
-    "description": "CUMBÉ is a Berlin-based ensemble of Colombian gaitas and drums from the Montes de María. Traditional Colombian music live for festivals, concerts and events."
+    "title": "CUMBÉ | Colombian Live Band in Berlin: Gaitas & Cumbia",
+    "description": "Book CUMBÉ, a Colombian live band in Berlin. Six musicians play gaitas, cumbia, porro and bullerengue for festivals, concerts, cultural and private events."
+  },
+  "booking": {
+    "eyebrow": "Live music for events",
+    "title": "Book a Colombian band in Berlin",
+    "lead": "CUMBÉ plays traditional Colombian music live at festivals, concerts, cultural events and private celebrations.",
+    "facts": [
+      {
+        "name": "Line-up",
+        "text": "Six musicians: 2 gaitas, 3 drums and voices"
+      },
+      {
+        "name": "Show length",
+        "text": "Approx. 60 minutes"
+      },
+      {
+        "name": "Stage",
+        "text": "From 4 × 3 m. In small venues we can play acoustically"
+      },
+      {
+        "name": "Sound",
+        "text": "7 input channels. We bring our own instruments"
+      }
+    ],
+    "cta": "Ask about a date"
   }
 }
