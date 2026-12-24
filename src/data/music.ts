@@ -18,7 +18,7 @@ const allSongs: Song[] = [
     rhythm: 'Bullerengue sentao',
     duration: '4:22',
     cover: '/images/music/colombia-sin-panama.webp',
-    scene: '/images/music/colombia-sin-panama-escena',
+    scene: '/images/music/colombia-sin-panama-limpio-escena',
     youtube: 'hBA9QvfrTKQ',
   },
   {
