@@ -1,6 +1,7 @@
 ---
 import { useTranslations, languages } from '../i18n/utils';
 import type { Language } from '../i18n/utils';
+import { songs } from '../data/music';
 
 interface Props {
   lang: Language;
@@ -11,6 +12,7 @@ const t = useTranslations(lang);
 
 const navItems = [
   { id: 'about', label: t('nav.about') },
+  ...(songs.length ? [{ id: 'music', label: t('nav.music') }] : []),
   { id: 'members', label: t('nav.members') },
   { id: 'next-gigs', label: t('nav.live'), also: ['events'] },
   { id: 'contact', label: t('nav.contact'), also: ['booking'] },
@@ -86,7 +88,7 @@ const langHref = (l: string) => (l === 'en' ? '/' : `/${l}/`);
 
   // Enlace activo según la sección visible
   const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.desktop-nav .nav-link'));
-  const ids = ['hero', 'about', 'members', 'next-gigs', 'events', 'booking', 'contact'];
+  const ids = ['hero', 'about', 'music', 'members', 'next-gigs', 'events', 'booking', 'contact'];
   function updateActive() {
     const y = window.scrollY + window.innerHeight / 3;
     let current = 'hero';

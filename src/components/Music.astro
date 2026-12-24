@@ -1,0 +1,208 @@
+---
+import { songs, watchUrl, youtubeChannel } from '../data/music';
+import { useTranslations } from '../i18n/utils';
+import type { Language } from '../i18n/utils';
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+{songs.length > 0 && (
+  <section id="music" class="section section-dark">
+    <div class="container">
+      <span class="section-eyebrow">{t('music.eyebrow')}</span>
+      <h2 class="section-title">{t('music.title')}</h2>
+      <p class="lead">{t('music.lead')}</p>
+
+      <ul class="songs reveal">
+        {songs.map(s => (
+          <li>
+            {/* Sin JavaScript, el enlace abre el video en YouTube */}
+            <a class="song" href={watchUrl(s.youtube)} target="_blank" rel="noopener noreferrer" data-youtube={s.youtube} data-title={s.title} aria-label={`${t('music.play')}: ${s.title}`}>
+              <span class="cover">
+                <img src={s.cover} alt="" width="800" height="800" loading="lazy" decoding="async" />
+                <span class="play" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                </span>
+              </span>
+              <span class="info">
+                <strong class="title" lang="es">{s.title}</strong>
+                <span class="meta">{s.rhythm} · {s.duration}</span>
+                <span class="author">{`${t('music.by')} ${s.author}`}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="player" id="music-player" hidden></div>
+
+      <p class="note">
+        {t('music.privacy')}{' '}<a href="/datenschutz/">{t('music.privacyLink')}</a>
+        {youtubeChannel && <> · <a href={youtubeChannel} target="_blank" rel="noopener noreferrer">{t('music.channel')}</a></>}
+      </p>
+    </div>
+  </section>
+)}
+
+<script>
+  // YouTube solo se carga cuando la persona pulsa una canción
+  const player = document.getElementById('music-player');
+  const links = document.querySelectorAll<HTMLAnchorElement>('#music .song');
+
+  links.forEach(link => link.addEventListener('click', (e) => {
+    if (!player || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+
+    const frame = document.createElement('iframe');
+    frame.src = `https://www.youtube-nocookie.com/embed/${link.dataset.youtube}?autoplay=1&rel=0`;
+    frame.title = link.dataset.title ?? '';
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    player.replaceChildren(frame);
+    player.hidden = false;
+
+    links.forEach(l => {
+      l.classList.toggle('active', l === link);
+      if (l === link) l.setAttribute('aria-current', 'true');
+      else l.removeAttribute('aria-current');
+    });
+    player.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }));
+</script>
+
+<style>
+  .lead {
+    max-width: 640px;
+    margin: -1.75rem auto 3rem;
+    text-align: center;
+    font-weight: 300;
+    font-size: 1.1rem;
+    text-wrap: balance;
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .songs {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 340px));
+    justify-content: center;
+    gap: 2rem;
+  }
+
+  .song {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .cover {
+    display: block;
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(195, 248, 140, 0.16);
+    transition: border-color 0.3s ease, transform 0.3s ease;
+  }
+
+  .cover img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .song:hover .cover { transform: translateY(-4px); }
+  .song:hover .cover,
+  .song.active .cover { border-color: var(--verde); }
+
+  .play {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--verde);
+    color: var(--azul);
+    transition: transform 0.25s ease;
+  }
+
+  .song:hover .play { transform: scale(1.08); }
+
+  .info {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 0.25rem 0;
+  }
+
+  .title {
+    font-family: 'Montserrat Alternates', sans-serif;
+    font-size: 1.15rem;
+    line-height: 1.3;
+    color: var(--verde);
+  }
+
+  .meta {
+    margin-top: 0.3rem;
+    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .author {
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  .player {
+    max-width: 860px;
+    margin: 2.5rem auto 0;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--azul);
+    scroll-margin: 80px 0 24px;
+  }
+
+  .player[hidden] { display: none; }
+
+  .player :global(iframe) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .note {
+    margin-top: 2.25rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .note a { color: rgba(195, 248, 140, 0.85); }
+
+  @media (max-width: 768px) {
+    .lead { margin: -1rem auto 2rem; font-size: 1rem; }
+
+    .songs { grid-template-columns: 1fr; gap: 1.1rem; }
+
+    .song {
+      display: grid;
+      grid-template-columns: 116px minmax(0, 1fr);
+      align-items: center;
+      gap: 1.1rem;
+    }
+
+    .info { padding: 0; }
+    .play { width: 38px; height: 38px; right: 0.5rem; bottom: 0.5rem; }
+    .play svg { width: 18px; height: 18px; }
+    .player { margin-top: 1.75rem; }
+  }
+</style>

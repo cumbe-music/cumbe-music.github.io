@@ -94,6 +94,14 @@ After March 22, 2026:
 - Set `hasUpcomingEvents = false` to show "Coming Soon"
 - OR add the next scheduled event
 
+## Music Section
+
+Songs live in `src/data/music.ts`; section texts in `music` in the three i18n files; covers (800x800 `.webp`) in `public/images/music/`.
+
+- `youtube` is the video code (the part after `v=`). A song without a code is not shown. With no codes at all, the whole section and its menu link disappear.
+- `youtubeChannel` adds the channel link and the structured data for it.
+- The YouTube player loads only after a click (GDPR). Keep it that way, and keep the YouTube section of `src/pages/datenschutz.astro` in line with it.
+
 ## Fonts
 
 Fonts (Montserrat Alternates for headings, Outfit for body text) are self-hosted in `public/fonts/` (loaded via `/fonts/fonts.css`). Do not link Google Fonts directly: loading them from Google's servers without consent is a GDPR issue in Germany.
