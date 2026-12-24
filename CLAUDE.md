@@ -105,6 +105,10 @@ Songs live in `src/data/music.ts`; section texts in `music` in the three i18n fi
 - `youtubeChannel` adds the channel link and the structured data for it.
 - The YouTube player loads only after a click (GDPR). Keep it that way, and keep the YouTube section of `src/pages/datenschutz.astro` in line with it.
 
+## Soneros (lyrics)
+
+The band's lyrics live on [Kuisi](https://kuisi.net), not here. `/soneros` and every old link under it (`src/pages/soneros/[...slug].astro`) show a notice and then redirect there. `src/data/soneros.ts` maps the old song links to their Kuisi pages; texts are in `soneros` in the three i18n files. The page is not linked from the menu and is not indexed.
+
 ## Fonts
 
 Fonts (Montserrat Alternates for headings, Outfit for body text, Young Serif for song titles) are self-hosted in `public/fonts/` (loaded via `/fonts/fonts.css`). Do not link Google Fonts directly: loading them from Google's servers without consent is a GDPR issue in Germany.

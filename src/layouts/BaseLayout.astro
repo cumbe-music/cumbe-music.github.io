@@ -8,9 +8,10 @@ interface Props {
   title: string;
   description?: string;
   lang?: Language;
+  noindex?: boolean;
 }
 
-const { title, lang = getLangFromUrl(Astro.url) } = Astro.props;
+const { title, lang = getLangFromUrl(Astro.url), noindex = false } = Astro.props;
 const t = useTranslations(lang);
 const description = Astro.props.description ?? t('meta.description');
 
@@ -79,6 +80,7 @@ const jsonLd = {
   <meta name="description" content={description}>
   <meta name="theme-color" content="#001a28">
   <meta name="google-site-verification" content="wQV4bks5dOHxj7gC3ZRB605aX3ACds9Rhc1VNgNRerY">
+  {noindex && <meta name="robots" content="noindex, nofollow">}
   <link rel="canonical" href={canonical}>
   {isHome && <>
     <link rel="alternate" hreflang="en" href={SITE + '/'}>

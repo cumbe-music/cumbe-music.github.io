@@ -177,5 +177,20 @@
       }
     ],
     "cta": "Ask about a date"
+  },
+  "soneros": {
+    "metaTitle": "The soneros now live on Kuisi · CUMBÉ",
+    "metaDescription": "The lyrics of CUMBÉ’s repertoire are now on Kuisi, the living archive of Colombian folklore.",
+    "eyebrow": "Soneros",
+    "title": "The soneros now live on Kuisi",
+    "songTitle": "now lives on Kuisi",
+    "text": "All the lyrics have moved to kuisi.net, the living archive of Colombian folklore. Look there for the song you want to sing.",
+    "songText": "The soneros have moved to kuisi.net, the living archive of Colombian folklore. You will find this song and many more there.",
+    "button": "Find lyrics on Kuisi",
+    "songButton": "Open the song on Kuisi",
+    "redirect": "Taking you there in a few seconds.",
+    "stay": "Stay here",
+    "back": "Back to CUMBÉ",
+    "language": "Language"
   }
 }
