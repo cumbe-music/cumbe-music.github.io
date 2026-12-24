@@ -19,7 +19,7 @@ const allSongs: Song[] = [
     duration: '4:22',
     cover: '/images/music/colombia-sin-panama.webp',
     scene: '/images/music/colombia-sin-panama-limpio-escena',
-    youtube: 'hBA9QvfrTKQ',
+    youtube: 'ot5P3TAkHlg',
   },
   {
     title: 'Currura',
