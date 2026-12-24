@@ -177,5 +177,20 @@
       }
     ],
     "cta": "Termin anfragen"
+  },
+  "soneros": {
+    "metaTitle": "Die Soneros sind jetzt auf Kuisi · CUMBÉ",
+    "metaDescription": "Die Liedtexte von CUMBÉ sind jetzt auf Kuisi, dem lebendigen Archiv der kolumbianischen Folklore.",
+    "eyebrow": "Soneros",
+    "title": "Die Soneros sind jetzt auf Kuisi",
+    "songTitle": "ist jetzt auf Kuisi",
+    "text": "Alle Liedtexte sind zu kuisi.net umgezogen, dem lebendigen Archiv der kolumbianischen Folklore. Such dort das Lied, das du singen möchtest.",
+    "songText": "Die Soneros sind zu kuisi.net umgezogen, dem lebendigen Archiv der kolumbianischen Folklore. Dort findest du dieses Lied und viele mehr.",
+    "button": "Liedtexte auf Kuisi suchen",
+    "songButton": "Lied auf Kuisi öffnen",
+    "redirect": "Du wirst in wenigen Sekunden weitergeleitet.",
+    "stay": "Hier bleiben",
+    "back": "Zurück zu CUMBÉ",
+    "language": "Sprache"
   }
 }

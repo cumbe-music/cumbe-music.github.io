@@ -1,0 +1,277 @@
+---
+// /soneros y sus enlaces viejos: aviso de que las letras viven en Kuisi, y redirección.
+// El idioma sale del navegador de cada persona (español si no es ninguno de los tres).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { KUISI, soneros } from '../../data/soneros';
+import type { Sonero } from '../../data/soneros';
+import { useTranslations } from '../../i18n/utils';
+import type { Language } from '../../i18n/utils';
+
+export function getStaticPaths() {
+  return [
+    { params: { slug: undefined }, props: {} },
+    { params: { slug: 'setlist' }, props: {} },
+    ...soneros.map(song => ({ params: { slug: song.slug }, props: { song } })),
+  ];
+}
+
+const { song } = Astro.props as { song?: Sonero };
+const inKuisi = Boolean(song?.kuisi);
+
+// Kuisi traduce también sus direcciones
+const songPath: Record<Language, string> = { es: 'obras', en: 'works', de: 'werke' };
+
+const langs: Language[] = ['es', 'en', 'de'];
+const versions = langs.map(lang => ({
+  lang,
+  t: useTranslations(lang),
+  home: lang === 'en' ? '/' : `/${lang}/`,
+  target: inKuisi ? `${KUISI}/${lang}/${songPath[lang]}/${song!.kuisi}` : `${KUISI}/${lang}`,
+}));
+const meta = versions[0].t;
+const scene = '/images/music/currura-escena';
+---
+
+<BaseLayout title={meta('soneros.metaTitle')} description={meta('soneros.metaDescription')} lang="es" noindex>
+  <main class="move">
+    <div class="scene" aria-hidden="true">
+      <img
+        src={`${scene}-900.webp`}
+        srcset={`${scene}-900.webp 900w, ${scene}-1600.webp 1600w`}
+        sizes="(max-width: 900px) 100vw, 65vw"
+        alt="" width="1600" height="1600"
+      />
+    </div>
+
+    {versions.map(({ lang, t, home, target }) => (
+      <div class="version" lang={lang} data-version={lang} hidden={lang !== 'es'}>
+        <header class="top">
+          <a class="brand" href={home}>CUMBÉ</a>
+          <div class="langs" role="group" aria-label={t('soneros.language')}>
+            {langs.map(l => (
+              <button type="button" data-set-lang={l} lang={l} aria-pressed={String(l === lang)}>{l.toUpperCase()}</button>
+            ))}
+          </div>
+        </header>
+
+        <div class="message">
+          <span class="eyebrow">{t('soneros.eyebrow')}</span>
+          <h1>
+            {inKuisi
+              ? <><span class="song" lang="es">{song!.title}</span>{' '}{t('soneros.songTitle')}</>
+              : t('soneros.title')}
+          </h1>
+          <p class="text">{t(inKuisi ? 'soneros.songText' : 'soneros.text')}</p>
+          <a class="go" href={target} data-go>
+            <span>{t(inKuisi ? 'soneros.songButton' : 'soneros.button')}</span>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </a>
+          <p class="wait" data-wait hidden>
+            {t('soneros.redirect')}{' '}
+            <button type="button" data-stay>{t('soneros.stay')}</button>
+          </p>
+          <a class="back" href={home} data-back hidden>{t('soneros.back')}</a>
+        </div>
+      </div>
+    ))}
+  </main>
+</BaseLayout>
+
+<script>
+  const SECONDS = 7;
+  const versions = Array.from(document.querySelectorAll<HTMLElement>('[data-version]'));
+  const available = versions.map(v => v.dataset.version!);
+
+  function show(lang: string) {
+    versions.forEach(v => { v.hidden = v.dataset.version !== lang; });
+    document.documentElement.lang = lang;
+  }
+  const preferred = navigator.languages.map(l => l.slice(0, 2).toLowerCase()).find(l => available.includes(l));
+  show(preferred ?? 'es');
+
+  // Redirección automática; se detiene si la persona decide quedarse o cambia de idioma
+  const timer = window.setTimeout(() => {
+    const go = document.querySelector<HTMLAnchorElement>('[data-version]:not([hidden]) [data-go]');
+    if (go) location.replace(go.href);
+  }, SECONDS * 1000);
+  const setWaiting = (waiting: boolean) => {
+    document.querySelectorAll<HTMLElement>('[data-wait]').forEach(el => { el.hidden = !waiting; });
+    document.querySelectorAll<HTMLElement>('[data-back]').forEach(el => { el.hidden = waiting; });
+    document.body.classList.toggle('waiting', waiting);
+  };
+  const stop = () => { clearTimeout(timer); setWaiting(false); };
+  setWaiting(true);
+
+  document.querySelectorAll('[data-stay]').forEach(b => b.addEventListener('click', stop));
+  document.querySelectorAll<HTMLElement>('[data-set-lang]').forEach(b => b.addEventListener('click', () => {
+    stop();
+    show(b.dataset.setLang!);
+    document.querySelector<HTMLElement>('[data-version]:not([hidden]) [aria-pressed="true"]')?.focus();
+  }));
+</script>
+
+<style>
+  .move {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: hidden;
+    background: var(--azul);
+  }
+
+  .scene {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 65%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 45%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 45%);
+  }
+  .scene img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 45% 80%;
+    display: block;
+  }
+
+  .version {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    flex-direction: column;
+  }
+  .version[hidden] { display: none; }
+
+  .top {
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    font-family: 'Montserrat Alternates', sans-serif;
+    font-weight: 900;
+    font-size: 1.35rem;
+    letter-spacing: 0.08em;
+    color: var(--verde);
+    text-decoration: none;
+  }
+  .langs button {
+    background: none;
+    border: 0;
+    cursor: pointer;
+    font: 600 0.8rem 'Outfit', sans-serif;
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.7);
+    padding: 0.7rem 0.55rem;
+  }
+  .langs button:hover { color: var(--verde); }
+  .langs button[aria-pressed='true'] { color: var(--blanco); text-decoration: underline; text-decoration-color: var(--naranja); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+  .message {
+    margin: auto 0;
+    padding: 2rem 0 5rem;
+    max-width: 33rem;
+  }
+  .eyebrow {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #f08a45;
+    margin-bottom: 1rem;
+  }
+  h1 {
+    font-family: 'Montserrat Alternates', sans-serif;
+    font-weight: 700;
+    font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+    line-height: 1.1;
+    color: var(--blanco);
+    text-wrap: balance;
+  }
+  .song {
+    display: block;
+    font-family: 'Young Serif', serif;
+    font-weight: 400;
+    color: var(--verde);
+    margin-bottom: 0.15em;
+  }
+  .text {
+    margin: 1.4rem 0 2.2rem;
+    font-size: 1.15rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.88);
+    max-width: 29rem;
+  }
+
+  .go {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--verde);
+    color: var(--azul);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 1rem 1.7rem;
+    border-radius: 999px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .go:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); }
+  .go svg { transition: transform 0.25s ease; flex-shrink: 0; }
+  .go:hover svg { transform: translateX(4px); }
+
+  .wait {
+    margin-top: 1.3rem;
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.75);
+  }
+  .wait button, .back {
+    background: none;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    color: var(--blanco);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    padding: 0.4rem 0;
+  }
+  .wait button:hover, .back:hover { color: var(--verde); }
+  .back { display: table; margin-top: 1rem; font-size: 0.95rem; }
+  .back[hidden] { display: none; }
+
+  @media (max-width: 900px) and (orientation: portrait) {
+    .scene {
+      inset: 0 0 auto 0;
+      width: 100%;
+      height: 48svh;
+      -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent 100%);
+      mask-image: linear-gradient(180deg, #000 60%, transparent 100%);
+    }
+    .version { padding: 0 1.25rem; }
+    .message { margin: auto 0 0; padding: 36svh 0 2rem; }
+    .text { font-size: 1.05rem; margin: 1rem 0 1.6rem; }
+  }
+
+  /* Pantallas bajitas: que el botón quede a la vista */
+  @media (orientation: portrait) and (max-height: 700px) {
+    .scene { height: 36svh; }
+    .message { padding-top: 22svh; }
+  }
+  @media (orientation: landscape) and (max-height: 500px) {
+    .version { padding: 0 1.25rem; }
+    .top { height: 56px; }
+    .message { padding: 0 0 1.5rem; max-width: 27rem; }
+    .eyebrow { display: none; }
+    h1 { font-size: 1.8rem; }
+    .text { font-size: 1rem; margin: 0.8rem 0 1.1rem; }
+    .wait { margin-top: 0.8rem; }
+  }
+</style>

@@ -177,5 +177,20 @@
       }
     ],
     "cta": "Consultar una fecha"
+  },
+  "soneros": {
+    "metaTitle": "Los soneros ahora viven en Kuisi · CUMBÉ",
+    "metaDescription": "Las letras del repertorio de CUMBÉ están ahora en Kuisi, el archivo vivo del folclor colombiano.",
+    "eyebrow": "Soneros",
+    "title": "Los soneros ahora viven en Kuisi",
+    "songTitle": "ahora vive en Kuisi",
+    "text": "Todas las letras se mudaron a kuisi.net, el archivo vivo del folclor colombiano. Busca allá la canción que quieras cantar.",
+    "songText": "Los soneros se mudaron a kuisi.net, el archivo vivo del folclor colombiano. Allá encuentras esta canción y muchas más.",
+    "button": "Buscar letras en Kuisi",
+    "songButton": "Abrir la canción en Kuisi",
+    "redirect": "Te llevamos en unos segundos.",
+    "stay": "Quedarme aquí",
+    "back": "Volver a CUMBÉ",
+    "language": "Idioma"
   }
 }
