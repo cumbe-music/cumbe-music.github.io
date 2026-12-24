@@ -6,7 +6,8 @@ export interface Song {
   author: string;
   rhythm: string;
   duration: string; // m:ss
-  cover: string;
+  cover: string; // portada con título (la usa Google)
+  scene: string; // el dibujo sin título, para los paneles; existe en -900.webp y -1600.webp
   youtube: string;
 }
 
@@ -15,9 +16,10 @@ const allSongs: Song[] = [
     title: 'Colombia sin Panamá',
     author: 'Camilo Rodríguez «Niño Lento»',
     rhythm: 'Bullerengue sentao',
-    duration: '4:21',
+    duration: '4:22',
     cover: '/images/music/colombia-sin-panama.webp',
-    youtube: '',
+    scene: '/images/music/colombia-sin-panama-escena',
+    youtube: 'hBA9QvfrTKQ',
   },
   {
     title: 'Currura',
@@ -25,7 +27,8 @@ const allSongs: Song[] = [
     rhythm: 'Cumbia',
     duration: '5:36',
     cover: '/images/music/currura.webp',
-    youtube: '',
+    scene: '/images/music/currura-escena',
+    youtube: 'kW10eyTcMAo',
   },
   {
     title: 'La Morenita',
@@ -33,13 +36,14 @@ const allSongs: Song[] = [
     rhythm: 'Porro',
     duration: '6:06',
     cover: '/images/music/la-morenita.webp',
-    youtube: '',
+    scene: '/images/music/la-morenita-escena',
+    youtube: 'N4qHJx-a_LY',
   },
 ];
 
 export const songs = allSongs.filter(s => s.youtube);
 
 // Enlace al canal de YouTube de la banda; vacío = no se muestra.
-export const youtubeChannel = '';
+export const youtubeChannel = 'https://www.youtube.com/@cumbe_music';
 
 export const watchUrl = (id: string) => `https://www.youtube.com/watch?v=${id}`;
