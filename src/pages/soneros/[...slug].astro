@@ -18,12 +18,15 @@ export function getStaticPaths() {
 const { song } = Astro.props as { song?: Sonero };
 const inKuisi = Boolean(song?.kuisi);
 
+// Kuisi traduce también sus direcciones
+const songPath: Record<Language, string> = { es: 'obras', en: 'works', de: 'werke' };
+
 const langs: Language[] = ['es', 'en', 'de'];
 const versions = langs.map(lang => ({
   lang,
   t: useTranslations(lang),
   home: lang === 'en' ? '/' : `/${lang}/`,
-  target: inKuisi ? `${KUISI}/${lang}/obras/${song!.kuisi}` : `${KUISI}/${lang}`,
+  target: inKuisi ? `${KUISI}/${lang}/${songPath[lang]}/${song!.kuisi}` : `${KUISI}/${lang}`,
 }));
 const meta = versions[0].t;
 const scene = '/images/music/currura-escena';
