@@ -2,6 +2,7 @@
   "nav": {
     "home": "Start",
     "about": "Über uns",
+    "music": "Musik",
     "members": "Mitglieder",
     "nextGigs": "Nächste",
     "events": "Vergangene",
@@ -15,6 +16,7 @@
     "tagline": "Kolumbianische Gaitas- und Trommelmusik in Berlin",
     "location": "Berlin, Deutschland",
     "eyebrow": "Gaitas · Trommeln · Montes de María",
+    "ctaListen": "Jetzt anhören",
     "ctaBook": "CUMBÉ buchen",
     "ctaAbout": "Lerne uns kennen"
   },
@@ -55,6 +57,16 @@
     "p3": "Unser Repertoire reicht von Gaitas und Cumbias über Porros und Puyas bis zu Merengues und Bullerengues von der kolumbianischen Karibikküste. Live verwandelt CUMBÉ die Bühne in eine Cumbiamba-Runde, die das Publikum zum Tanzen einlädt.",
     "gaitaTitle": "Was ist eine Gaita?",
     "gaitaText": "Die kolumbianische Gaita ist eine Flöte indigenen Ursprungs aus Kaktusholz, mit einem Kopf aus Bienenwachs und Holzkohle und einem Mundstück aus einem Federkiel. Sie ist kein Dudelsack, auch wenn beide auf Spanisch „gaita“ heißen."
+  },
+  "music": {
+    "title": "Hört uns",
+    "eyebrow": "Live-Aufnahmen",
+    "lead": "Drei Lieder, live aufgenommen in der Heinrich-Böll-Stiftung in Berlin am 5. Oktober 2026.",
+    "play": "Abspielen",
+    "by": "Komposition:",
+    "privacy": "Beim Abspielen wird der YouTube-Player geladen. Dabei erhält YouTube Daten wie Ihre IP-Adresse.",
+    "privacyLink": "Datenschutz",
+    "channel": "YouTube-Kanal"
   },
   "members": {
     "title": "Mitglieder",

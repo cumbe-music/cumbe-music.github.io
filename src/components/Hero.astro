@@ -1,6 +1,7 @@
 ---
 import { useTranslations } from '../i18n/utils';
 import type { Language } from '../i18n/utils';
+import { songs } from '../data/music';
 
 interface Props {
   lang: Language;
@@ -8,6 +9,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+const next = songs.length ? '#music' : '#about';
 ---
 
 <section id="hero" class="hero">
@@ -19,11 +21,17 @@ const t = useTranslations(lang);
       <span class="tagline">{t('hero.tagline')}</span>
     </h1>
     <div class="ctas">
-      <a href="#contact" class="cta cta-primary">{t('hero.ctaBook')}</a>
-      <a href="#about" class="cta cta-ghost">{t('hero.ctaAbout')}</a>
+      {songs.length > 0 && (
+        <a href="#music" class="cta cta-primary cta-listen">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+          {t('hero.ctaListen')}
+        </a>
+      )}
+      <a href="#contact" class:list={['cta', songs.length ? 'cta-ghost' : 'cta-primary']}>{t('hero.ctaBook')}</a>
+      {songs.length === 0 && <a href="#about" class="cta cta-ghost">{t('hero.ctaAbout')}</a>}
     </div>
   </div>
-  <a href="#about" class="scroll-indicator">
+  <a href={next} class="scroll-indicator">
     <span>↓</span>
   </a>
 </section>
@@ -117,6 +125,12 @@ const t = useTranslations(lang);
     font-size: 0.95rem;
     text-decoration: none;
     transition: all 0.25s ease;
+  }
+
+  .cta-listen {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
   }
 
   .cta-primary {

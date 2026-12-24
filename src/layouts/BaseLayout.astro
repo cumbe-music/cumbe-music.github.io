@@ -1,5 +1,6 @@
 ---
 import { members } from '../data/members';
+import { songs, watchUrl, youtubeChannel } from '../data/music';
 import { getLangFromUrl, useTranslations } from '../i18n/utils';
 import type { Language } from '../i18n/utils';
 
@@ -53,7 +54,17 @@ const jsonLd = {
         email: 'cumbe.berlin@proton.me',
         availableLanguage: ['es', 'en', 'de'],
       },
-      sameAs: ['https://www.instagram.com/cumbe_music/'],
+      sameAs: ['https://www.instagram.com/cumbe_music/', ...(youtubeChannel ? [youtubeChannel] : [])],
+      ...(songs.length && {
+        track: songs.map(s => ({
+          '@type': 'MusicRecording',
+          name: s.title,
+          url: watchUrl(s.youtube),
+          image: SITE + s.cover,
+          duration: `PT${s.duration.replace(':', 'M')}S`,
+          byArtist: { '@id': SITE + '/#band' },
+        })),
+      }),
     },
   ],
 };

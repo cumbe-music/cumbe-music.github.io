@@ -1,0 +1,336 @@
+---
+import { songs, watchUrl, youtubeChannel } from '../data/music';
+import { useTranslations } from '../i18n/utils';
+import type { Language } from '../i18n/utils';
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+{songs.length > 0 && (
+  <section id="music" class="music">
+    <div class="container head">
+      <div>
+        <span class="section-eyebrow">{t('music.eyebrow')}</span>
+        <h2 class="section-title">{t('music.title')}</h2>
+      </div>
+      <p class="lead">{t('music.lead')}</p>
+    </div>
+
+    <ul class="stage">
+      {songs.map(s => (
+        <li class="panel">
+          <img
+            class="scene"
+            src={`${s.scene}-900.webp`}
+            srcset={`${s.scene}-900.webp 900w, ${s.scene}-1600.webp 1600w`}
+            sizes="(max-width: 900px) 100vw, 60vw"
+            alt="" width="1600" height="1600" loading="lazy" decoding="async"
+          />
+          <div class="screen" hidden></div>
+          {/* Sin JavaScript, el enlace abre el video en YouTube */}
+          <a class="song" href={watchUrl(s.youtube)} target="_blank" rel="noopener noreferrer" data-youtube={s.youtube} data-title={s.title} aria-label={`${t('music.play')}: ${s.title}`}>
+            <span class="play" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+            </span>
+            <span class="info">
+              <strong class="title" lang="es">{s.title}</strong>
+              <span class="meta">{s.rhythm} · {s.duration}</span>
+              <span class="author">{`${t('music.by')} ${s.author}`}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="container foot">
+      {youtubeChannel && <a class="channel" href={youtubeChannel} target="_blank" rel="noopener noreferrer">{t('music.channel')}</a>}
+      <p class="note">{t('music.privacy')}{' '}<a href="/datenschutz/">{t('music.privacyLink')}</a></p>
+    </div>
+  </section>
+)}
+
+<script>
+  // YouTube solo se carga cuando la persona pulsa una canción
+  const stage = document.querySelector<HTMLElement>('#music .stage');
+  const panels = Array.from(document.querySelectorAll<HTMLElement>('#music .panel'));
+
+  panels.forEach(panel => {
+    const link = panel.querySelector<HTMLAnchorElement>('.song');
+    const screen = panel.querySelector<HTMLElement>('.screen');
+
+    link?.addEventListener('click', (e) => {
+      if (!screen || !stage || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      if (panel.classList.contains('active')) return;
+
+      // Solo suena una canción a la vez
+      panels.forEach(p => {
+        p.classList.toggle('active', p === panel);
+        const other = p.querySelector<HTMLElement>('.screen');
+        if (other) { other.replaceChildren(); other.hidden = p !== panel; }
+        p.querySelector('.song')?.toggleAttribute('aria-current', p === panel);
+      });
+      stage.classList.add('playing');
+
+      const frame = document.createElement('iframe');
+      frame.src = `https://www.youtube-nocookie.com/embed/${link.dataset.youtube}?autoplay=1&rel=0`;
+      frame.title = link.dataset.title ?? '';
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      screen.append(frame);
+      frame.focus({ preventScroll: true });
+
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const target = matchMedia('(max-width: 900px)').matches ? panel : stage;
+      target.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'nearest' });
+    });
+  });
+</script>
+
+<style>
+  .music { padding: 2rem 0 4.5rem; }
+
+  /* Encabezado bajo, para que los tres paneles quepan enteros en la pantalla */
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .music .section-eyebrow { text-align: left; margin-bottom: 0.4rem; }
+  .music .section-title { text-align: left; margin-bottom: 0; white-space: nowrap; }
+  .music .section-title::after { display: none; }
+
+  .lead {
+    max-width: 400px;
+    font-weight: 300;
+    font-size: 1.1rem;
+    text-wrap: balance;
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  /* Tres paneles de borde a borde; el que suena se abre */
+  .stage {
+    list-style: none;
+    display: flex;
+    gap: 4px;
+    height: clamp(500px, calc(100vh - 230px), 800px);
+    scroll-margin: 64px 0 0;
+  }
+
+  .panel {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    background: #002d42;
+    transition: flex-grow 0.6s cubic-bezier(0.22, 0.8, 0.25, 1);
+  }
+
+  .scene {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.9s cubic-bezier(0.22, 0.8, 0.25, 1), opacity 0.5s ease;
+  }
+
+  /* El sombrero ocupa todo el ancho del dibujo: se muestra entero sobre el mismo azul */
+  .panel:nth-child(1) .scene { object-fit: contain; object-position: center 34%; }
+  .panel:nth-child(2) .scene { object-position: 36% center; }
+
+  .panel::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent 45%, rgba(0, 26, 40, 0.55) 72%, rgba(0, 26, 40, 0.94) 100%);
+  }
+
+  .song {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 1.25rem;
+    padding: 2rem clamp(1.25rem, 2.4vw, 2.5rem);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .song:focus-visible { outline-offset: -6px; }
+
+  .play {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--verde);
+    color: var(--azul);
+    box-shadow: 0 10px 30px rgba(0, 26, 40, 0.45);
+    transition: transform 0.3s ease;
+  }
+
+  .info { display: flex; flex-direction: column; }
+
+  .title {
+    font-family: 'Young Serif', Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(1.9rem, 3.1vw, 3.1rem);
+    line-height: 1.05;
+    text-wrap: balance;
+    color: var(--blanco);
+  }
+
+  .meta {
+    margin-top: 0.7rem;
+    font-weight: 600;
+    color: var(--verde);
+  }
+
+  .author {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  @media (hover: hover) {
+    .stage:not(.playing) .panel:hover { flex-grow: 1.3; }
+    .panel:not(.active):hover .scene { transform: scale(1.04); }
+    .panel:hover .play { transform: scale(1.1); }
+  }
+
+  /* En reposo, el botón va a la derecha del título y no tapa el dibujo */
+  @media (min-width: 901px) {
+    .stage:not(.playing) .song {
+      flex-direction: row-reverse;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+    .stage:not(.playing) .info { min-width: 0; }
+    .stage:not(.playing) .play { flex: none; }
+    .scene { top: -7%; }
+  }
+
+  /* Canción sonando */
+  .stage.playing .panel.active { flex-grow: 3.4; }
+  .stage.playing .title { font-size: clamp(1.4rem, 2.1vw, 2.1rem); }
+  .stage.playing .panel:not(.active) .play { width: 54px; height: 54px; }
+  .panel.active .scene { opacity: 0.22; }
+  .panel.active .play { display: none; }
+
+  .panel.active .song {
+    inset: auto 0 0;
+    padding-bottom: 1.5rem;
+    pointer-events: none;
+  }
+
+  .screen {
+    position: absolute;
+    z-index: 3;
+    inset: 0 0 150px;
+    display: grid;
+    place-items: center;
+    padding: 1.25rem clamp(1rem, 2vw, 2rem) 0;
+    container-type: size;
+  }
+
+  .screen[hidden] { display: none; }
+
+  .screen :global(iframe) {
+    display: block;
+    width: min(100cqw, 177.78cqh);
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 10px;
+    background: #001a28;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  }
+
+  .foot { margin-top: 2.25rem; text-align: center; }
+
+  .channel {
+    display: inline-block;
+    padding: 0.8rem 1.7rem;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    color: var(--blanco);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.25s ease, border-color 0.25s ease;
+  }
+
+  .channel:hover { color: var(--verde); border-color: var(--verde); }
+
+  .note {
+    margin-top: 1.25rem;
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  .note a { color: rgba(195, 248, 140, 0.85); }
+
+  @media (max-width: 600px) {
+    .head { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+  }
+
+  @media (max-width: 900px) {
+    .music { padding: 3rem 0 3.5rem; }
+    .lead { max-width: none; font-size: 1rem; }
+
+    .stage { flex-direction: column; height: auto; }
+
+    .panel {
+      flex: none;
+      aspect-ratio: 1;
+      max-height: 620px;
+      scroll-margin: 60px 0 0;
+    }
+
+    /* El dibujo sube para no quedar debajo del título; abajo sigue el mismo azul */
+    .scene { top: -13%; }
+    .panel:nth-child(1) .scene,
+    .panel:nth-child(2) .scene,
+    .panel:nth-child(3) .scene { object-position: center; }
+
+    .song {
+      flex-direction: row-reverse;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 1.25rem;
+    }
+
+    .info { min-width: 0; }
+    .play { width: 60px; height: 60px; flex: none; }
+    .stage .title,
+    .stage.playing .title { font-size: clamp(1.7rem, 7.5vw, 2.6rem); }
+
+    .panel.active { aspect-ratio: auto; max-height: none; }
+    .panel.active .song { position: relative; padding-top: 1rem; flex-direction: row; }
+
+    .screen {
+      position: relative;
+      inset: auto;
+      padding: 0;
+      display: block;
+      container-type: normal;
+    }
+
+    .screen :global(iframe) { width: 100%; border-radius: 0; box-shadow: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .panel, .scene, .play { transition: none; }
+  }
+</style>

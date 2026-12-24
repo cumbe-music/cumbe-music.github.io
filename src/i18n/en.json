@@ -2,6 +2,7 @@
   "nav": {
     "home": "Home",
     "about": "About",
+    "music": "Music",
     "members": "Members",
     "nextGigs": "Next Gigs",
     "events": "Past Events",
@@ -15,6 +16,7 @@
     "tagline": "Colombian gaitas and drums music in Berlin",
     "location": "Berlin, Germany",
     "eyebrow": "Gaitas · Drums · Montes de María",
+    "ctaListen": "Listen to us",
     "ctaBook": "Book CUMBÉ",
     "ctaAbout": "Meet the band"
   },
@@ -55,6 +57,16 @@
     "p3": "Our repertoire spans gaitas, cumbias, porros, puyas, merengues and bullerengues from Colombia’s Caribbean coast. Live, CUMBÉ turns the stage into a cumbiamba circle that invites the audience to dance.",
     "gaitaTitle": "What is a gaita?",
     "gaitaText": "The Colombian gaita is a flute of Indigenous origin made from cactus, with a head of beeswax and charcoal and a feather-quill mouthpiece. It is not a bagpipe, although the two share a name in Spanish."
+  },
+  "music": {
+    "title": "Listen to us",
+    "eyebrow": "Live recordings",
+    "lead": "Three songs recorded live at the Heinrich-Böll-Stiftung in Berlin on October 5, 2026.",
+    "play": "Play",
+    "by": "Written by",
+    "privacy": "Playing a song loads the YouTube player, which receives data such as your IP address.",
+    "privacyLink": "Privacy policy",
+    "channel": "YouTube channel"
   },
   "members": {
     "title": "Members",

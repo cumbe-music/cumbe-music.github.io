@@ -2,6 +2,7 @@
   "nav": {
     "home": "Inicio",
     "about": "Nosotros",
+    "music": "Música",
     "members": "Integrantes",
     "nextGigs": "Próximas",
     "events": "Pasadas",
@@ -15,6 +16,7 @@
     "tagline": "Música de gaitas y tambores de Colombia en Berlín",
     "location": "Berlín, Alemania",
     "eyebrow": "Gaitas · Tambores · Montes de María",
+    "ctaListen": "Escúchanos",
     "ctaBook": "Contratar a CUMBÉ",
     "ctaAbout": "Conócenos"
   },
@@ -55,6 +57,16 @@
     "p3": "Nuestro repertorio recorre gaitas, cumbias, porros, puyas, merengues y bullerengues del Caribe colombiano. En vivo, CUMBÉ convierte el escenario en una rueda de cumbiamba que invita al público a bailar.",
     "gaitaTitle": "¿Qué es la gaita colombiana?",
     "gaitaText": "La gaita colombiana es una flauta de origen indígena hecha de cardón, con una cabeza de cera de abejas y carbón y una boquilla de pluma. No es la gaita de fuelle escocesa o gallega, aunque comparten el nombre."
+  },
+  "music": {
+    "title": "Escúchanos",
+    "eyebrow": "En vivo",
+    "lead": "Tres canciones grabadas en vivo en la Heinrich-Böll-Stiftung de Berlín, el 5 de octubre de 2026.",
+    "play": "Escuchar",
+    "by": "Autor:",
+    "privacy": "Al pulsar una canción se carga el reproductor de YouTube, que recibe datos como tu dirección IP.",
+    "privacyLink": "Más en Datenschutz",
+    "channel": "Canal de YouTube"
   },
   "members": {
     "title": "Integrantes",
