@@ -27,7 +27,7 @@ const next = songs.length ? '#music' : '#about';
           {t('hero.ctaListen')}
         </a>
       )}
-      <a href="#contact" class:list={['cta', songs.length ? 'cta-ghost' : 'cta-primary']}>{t('hero.ctaBook')}</a>
+      <a href="#booking" class:list={['cta', songs.length ? 'cta-ghost' : 'cta-primary']}>{t('hero.ctaBook')}</a>
       {songs.length === 0 && <a href="#about" class="cta cta-ghost">{t('hero.ctaAbout')}</a>}
     </div>
   </div>

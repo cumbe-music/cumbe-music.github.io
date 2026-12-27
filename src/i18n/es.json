@@ -92,8 +92,8 @@
   },
   "nextGigs": {
     "title": "Próximas Presentaciones",
-    "comingSoon": "Muy Pronto",
-    "stayTuned": "Mantente atento a nuestras próximas presentaciones",
+    "open": "Ya estamos agendando fechas para 2027",
+    "openText": "Cuéntanos qué evento tienes en mente y te decimos si estamos disponibles.",
     "event1": {
       "name": "Un Llamado al Corazón - Día Internacional del Agua",
       "description": "Únete a esta celebración GRATUITA con música tradicional colombiana en vivo, práctica eco somática, canto al agua (cantoalagua) y limpieza energética junto al río Spree",
@@ -176,7 +176,25 @@
         "text": "7 canales de entrada. Llevamos nuestros instrumentos"
       }
     ],
-    "cta": "Consultar una fecha"
+    "cta": "Consultar una fecha",
+    "email": {
+      "subject": "Consulta de fecha para CUMBÉ",
+      "body": [
+        "Hola CUMBÉ:",
+        "",
+        "Nos gustaría invitarlos a tocar. Estos son los datos del evento:",
+        "",
+        "Fecha y hora: ",
+        "Lugar: ",
+        "Tipo de evento: ",
+        "Presupuesto: ",
+        "",
+        "Más detalles: ",
+        "",
+        "Saludos,",
+        ""
+      ]
+    }
   },
   "soneros": {
     "metaTitle": "Los soneros ahora viven en Kuisi · CUMBÉ",

@@ -1,6 +1,7 @@
 ---
 import { useTranslations } from '../i18n/utils';
 import type { Language } from '../i18n/utils';
+import { bookingMailto } from '../utils/booking';
 
 interface Props {
   lang: Language;
@@ -25,7 +26,7 @@ const facts = t('booking.facts') as unknown as { name: string; text: string }[];
           </div>
         ))}
       </dl>
-      <a href="mailto:cumbe.berlin@proton.me" class="cta">{t('booking.cta')}</a>
+      <a href={bookingMailto(lang)} class="cta">{t('booking.cta')}</a>
     </div>
   </div>
 </section>

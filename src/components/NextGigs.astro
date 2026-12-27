@@ -1,6 +1,7 @@
 ---
 import { useTranslations } from '../i18n/utils';
 import type { Language } from '../i18n/utils';
+import { bookingMailto } from '../utils/booking';
 
 interface Props {
   lang: Language;
@@ -9,7 +10,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-// Toggle this to switch between showing upcoming events or "coming soon"
+// Toggle this to switch between showing upcoming events or the "now booking" invitation
 const hasUpcomingEvents = false;
 ---
 
@@ -35,20 +36,14 @@ const hasUpcomingEvents = false;
         <!-- Add more events here as needed -->
       </div>
     ) : (
-      <!-- COMING SOON MODE: Display placeholder when no upcoming events -->
-      <div class="coming-soon-container reveal">
-        <a class="coming-soon-card" href="https://instagram.com/cumbe_music" target="_blank" rel="noopener noreferrer">
-          <span class="dots" aria-hidden="true">
-            <span class="dot"></span>
-            <span class="dot"></span>
-            <span class="dot"></span>
-          </span>
-          <span class="coming-soon-text">
-            <strong class="coming-soon-title">{t('nextGigs.comingSoon')}</strong>
-            <span>{t('nextGigs.follow')} · @cumbe_music</span>
-          </span>
-          <span class="coming-soon-arrow" aria-hidden="true">→</span>
-        </a>
+      <!-- NOW BOOKING MODE: Invite organisers to ask about a date -->
+      <div class="open-card reveal">
+        <h3 class="open-title">{t('nextGigs.open')}</h3>
+        <p class="open-text">{t('nextGigs.openText')}</p>
+        <a href={bookingMailto(lang)} class="open-cta">{t('booking.cta')}</a>
+        <p class="open-follow">
+          {t('nextGigs.follow')}: <a href="https://instagram.com/cumbe_music" target="_blank" rel="noopener noreferrer">@cumbe_music</a>
+        </p>
       </div>
     )}
   </div>
@@ -149,78 +144,56 @@ const hasUpcomingEvents = false;
     opacity: 0.8;
   }
 
-  /* Coming Soon Styles (for when no upcoming events) */
-  .coming-soon-container {
-    display: flex;
-    justify-content: center;
-  }
-
-  .coming-soon-card {
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    max-width: 640px;
-    width: 100%;
-    padding: 1.4rem 1.75rem;
-    border-radius: 18px;
+  /* Now Booking Styles (for when no upcoming events) */
+  .open-card {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    border-radius: 20px;
     border: 1px solid rgba(195, 248, 140, 0.2);
     background: linear-gradient(135deg, rgba(195, 248, 140, 0.05) 0%, rgba(217, 101, 24, 0.05) 100%);
-    text-decoration: none;
-    color: inherit;
-    transition: all 0.3s ease;
   }
 
-  .coming-soon-card:hover {
-    border-color: var(--verde);
-    box-shadow: 0 14px 40px rgba(195, 248, 140, 0.12);
-    transform: translateY(-3px);
-  }
-
-  .coming-soon-text {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-    font-size: 0.95rem;
-    font-weight: 300;
-    color: rgba(255, 255, 255, 0.8);
-  }
-
-  .coming-soon-title {
+  .open-title {
     font-family: 'Montserrat Alternates', sans-serif;
-    font-size: 1.25rem;
+    font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+    line-height: 1.25;
     color: var(--verde);
     font-weight: 700;
+    margin-bottom: 0.75rem;
+    text-wrap: balance;
   }
 
-  .coming-soon-arrow {
-    color: var(--verde);
-    font-size: 1.3rem;
-    transition: transform 0.25s ease;
+  .open-text {
+    font-size: 1.1rem;
+    font-weight: 300;
+    line-height: 1.6;
+    margin-bottom: 1.75rem;
+    text-wrap: balance;
   }
 
-  .coming-soon-card:hover .coming-soon-arrow { transform: translateX(4px); }
-
-  .dots {
-    display: flex;
-    gap: 0.4rem;
+  .open-cta {
+    display: inline-block;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    background: var(--verde);
+    color: var(--azul);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s;
   }
 
-  .dot {
-    width: 9px;
-    height: 9px;
-    background-color: var(--verde);
-    border-radius: 50%;
-    animation: pulse 1.5s ease-in-out infinite;
+  .open-cta:hover { background: #a8e070; }
+
+  .open-follow {
+    margin-top: 1.5rem;
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.7);
   }
 
-  .dot:nth-child(2) { animation-delay: 0.3s; }
-  .dot:nth-child(3) { animation-delay: 0.6s; }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.3; transform: scale(0.8); }
-  }
+  .open-follow a { color: var(--verde); }
 
   @media (max-width: 768px) {
     .events-container {
@@ -231,10 +204,6 @@ const hasUpcomingEvents = false;
       height: 250px;
     }
 
-    .coming-soon-card {
-      padding: 1.2rem 1.25rem;
-      gap: 1rem;
-    }
-    .dots { display: none; }
+    .open-card { padding: 2rem 1.25rem; }
   }
 </style>
