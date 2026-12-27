@@ -14,7 +14,7 @@ This document contains instructions for maintaining and updating the Cumbé Musi
 The "Next Gigs" section has two modes:
 
 ### 1. **Active Events Mode** (showing upcoming events)
-### 2. **Coming Soon Mode** (placeholder when no events scheduled)
+### 2. **Now Booking Mode** (invitation to ask about a date when no events are scheduled)
 
 ### How to Toggle Between Modes
 
@@ -23,12 +23,12 @@ The "Next Gigs" section has two modes:
 Change this line at the top of the component:
 
 ```javascript
-// Toggle this to switch between showing upcoming events or "coming soon"
-const hasUpcomingEvents = true;  // Set to false for "Coming Soon" mode
+// Toggle this to switch between showing upcoming events or the "now booking" invitation
+const hasUpcomingEvents = true;  // Set to false for "Now Booking" mode
 ```
 
 - **`hasUpcomingEvents = true`**: Displays actual upcoming events
-- **`hasUpcomingEvents = false`**: Shows the "Coming Soon" placeholder
+- **`hasUpcomingEvents = false`**: Shows the "Now booking dates for 2027" card. The year is in `nextGigs.open` in the three i18n files: update it every year
 
 ### Adding a New Event
 
@@ -79,7 +79,7 @@ When you have a new event to add:
 1. **Archive the event** (optional): Move past event details to the "Past Events" section if desired.
    Past events live in the `events` array at the top of `src/components/Events.astro` (key, ISO date, `.webp` image, optional url);
    texts go in `events.eventN` in the three i18n files. Events are sorted automatically, newest first.
-2. **Switch to Coming Soon mode**: Set `const hasUpcomingEvents = false;` in `NextGigs.astro`
+2. **Switch to Now Booking mode**: Set `const hasUpcomingEvents = false;` in `NextGigs.astro`
 3. Or **add the next event** following the steps above
 
 ### Example: Current Event (March 22, 2026)
@@ -91,7 +91,7 @@ When you have a new event to add:
 - **URL**: https://www.instagram.com/p/DFf1CvwI_Ip/
 
 After March 22, 2026:
-- Set `hasUpcomingEvents = false` to show "Coming Soon"
+- Set `hasUpcomingEvents = false` to show the "Now booking" card
 - OR add the next scheduled event
 
 ## Music Section
@@ -118,6 +118,7 @@ Fonts (Montserrat Alternates for headings, Outfit for body text, Young Serif for
 - Page titles and descriptions: `meta.title` (max ~60 characters) and `meta.description` (max ~155) in the three i18n files.
 - Structured data for Google (band, members, genres): `jsonLd` in `src/layouts/BaseLayout.astro`. Members come from `src/data/members.ts`.
 - Booking section texts: `booking` in the i18n files. Keep the facts in line with the press kit.
+- The "Ask about a date" buttons open an email with a started message in the page language: text in `booking.email`, link built in `src/utils/booking.ts`.
 - When adding a public page, also add it to `public/sitemap.xml`.
 
 ## Translation Files Structure

@@ -92,8 +92,8 @@
   },
   "nextGigs": {
     "title": "Next Gigs",
-    "comingSoon": "Coming Soon",
-    "stayTuned": "Stay tuned for upcoming performances",
+    "open": "Now booking dates for 2027",
+    "openText": "Tell us about your event and we will let you know if we are available.",
     "event1": {
       "name": "A Call to the Heart - International Day of Water",
       "description": "Join us for a FREE celebration with live traditional Colombian music, eco somatic practice, water chanting (cantoalagua), and energetic cleansing by the Spree River",
@@ -176,7 +176,25 @@
         "text": "7 input channels. We bring our own instruments"
       }
     ],
-    "cta": "Ask about a date"
+    "cta": "Ask about a date",
+    "email": {
+      "subject": "Booking request for CUMBÉ",
+      "body": [
+        "Hello CUMBÉ,",
+        "",
+        "We would like to invite you to play. Here are the event details:",
+        "",
+        "Date and time: ",
+        "Venue and city: ",
+        "Type of event: ",
+        "Budget: ",
+        "",
+        "Anything else: ",
+        "",
+        "Best regards,",
+        ""
+      ]
+    }
   },
   "soneros": {
     "metaTitle": "The soneros now live on Kuisi · CUMBÉ",

@@ -92,8 +92,8 @@
   },
   "nextGigs": {
     "title": "Nächste Auftritte",
-    "comingSoon": "Bald Verfügbar",
-    "stayTuned": "Bleiben Sie dran für kommende Auftritte",
+    "open": "Wir nehmen jetzt Termine für 2027 an",
+    "openText": "Erzähl uns von deiner Veranstaltung und wir sagen dir, ob wir verfügbar sind.",
     "event1": {
       "name": "Ein Ruf ans Herz - Internationaler Tag des Wassers",
       "description": "Nehmen Sie an dieser KOSTENLOSEN Feier teil mit traditioneller kolumbianischer Live-Musik, öko-somatischer Praxis, Wassergesang (cantoalagua) und energetischer Reinigung am Spreeufer",
@@ -176,7 +176,25 @@
         "text": "7 Eingangskanäle. Unsere Instrumente bringen wir mit"
       }
     ],
-    "cta": "Termin anfragen"
+    "cta": "Termin anfragen",
+    "email": {
+      "subject": "Terminanfrage für CUMBÉ",
+      "body": [
+        "Hallo CUMBÉ,",
+        "",
+        "wir möchten euch gerne für einen Auftritt anfragen. Hier sind die Eckdaten:",
+        "",
+        "Datum und Uhrzeit: ",
+        "Ort: ",
+        "Art der Veranstaltung: ",
+        "Budget: ",
+        "",
+        "Weitere Infos: ",
+        "",
+        "Viele Grüße",
+        ""
+      ]
+    }
   },
   "soneros": {
     "metaTitle": "Die Soneros sind jetzt auf Kuisi · CUMBÉ",
